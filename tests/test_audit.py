@@ -4,15 +4,15 @@ from pathlib import Path
 import httpx
 import pytest
 
-from loro.audit import (
+from loro_agent.audit import (
     AUDIT_SCHEMA_VERSION,
     AuditDeliveryError,
     AuditLogger,
     verify_jsonl_audit,
 )
-from loro.audit.sinks import AuditBuffer, AuditBufferFullError, AuditSinkError, HttpAuditSink
-from loro.config import AuditConfig
-from loro.identity import IdentityContext
+from loro_agent.audit.sinks import AuditBuffer, AuditBufferFullError, AuditSinkError, HttpAuditSink
+from loro_agent.config import AuditConfig
+from loro_agent.identity import IdentityContext
 
 
 def test_audit_logger_writes_jsonl(tmp_path: Path) -> None:

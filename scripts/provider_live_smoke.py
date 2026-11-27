@@ -4,8 +4,8 @@ import argparse
 import json
 import os
 
-from loro.models import smoke_model_client
-from loro.providers import model_config_from_profile
+from loro_agent.models import smoke_model_client
+from loro_agent.providers import model_config_from_profile
 
 
 def main() -> int:

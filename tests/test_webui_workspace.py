@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from loro.webui.workspace import (
+from loro_agent.webui.workspace import (
     ContextReference,
     ScheduleInput,
     ScheduleStore,
@@ -119,7 +119,7 @@ def test_extension_inventory_exposes_editable_structure_without_credentials(
             },
         ),
     )
-    monkeypatch.setattr("loro.webui.workspace.load_config", lambda _root: config)
+    monkeypatch.setattr("loro_agent.webui.workspace.load_config", lambda _root: config)
 
     result = WorkspaceService(tmp_path).extensions()
     server = result["mcp_servers"][0]

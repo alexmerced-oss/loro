@@ -1,7 +1,7 @@
 import pytest
 
-from loro.config import SafetyConfig
-from loro.safety import SafetyScanner
+from loro_agent.config import SafetyConfig
+from loro_agent.safety import SafetyScanner
 
 
 def test_safety_scanner_detects_assignment_secret() -> None:

@@ -5,9 +5,9 @@ from pathlib import Path
 
 import pytest
 
-from loro.config import CredentialsConfig, ModelConfig
-from loro.credentials import CredentialError, CredentialReference, CredentialVault
-from loro.models import ModelMessage, OpenAICompatibleClient
+from loro_agent.config import CredentialsConfig, ModelConfig
+from loro_agent.credentials import CredentialError, CredentialReference, CredentialVault
+from loro_agent.models import ModelMessage, OpenAICompatibleClient
 
 
 class MemoryKeyring:
@@ -62,7 +62,7 @@ def test_provider_environment_value_overrides_vault(monkeypatch) -> None:
         def get(self, _ref: str) -> str:
             return "vault-value"
 
-    monkeypatch.setattr("loro.models.CredentialVault", FakeVault)
+    monkeypatch.setattr("loro_agent.models.CredentialVault", FakeVault)
     config = ModelConfig(
         provider="openai",
         model="test",

@@ -38,7 +38,7 @@ acme = "acme_loro:plugin"
 ```
 
 ```python
-from loro.plugins import HookDecision, LoroPlugin, PluginTool
+from loro_agent.plugins import HookDecision, LoroPlugin, PluginTool
 
 
 def lookup(args):

@@ -35,7 +35,7 @@ The reason this is a good fit rather than a bolt-on: Loro already has nearly eve
 
 The work is mostly composition. The genuinely new pieces are the profile document layer, the state delta layer, and the writeback path.
 
-**Mirror `src/loro/skills.py` throughout.** It is the closest existing subsystem: multi-root discovery, trust labels, digest pinning, install gating, proposal review, and untrusted-context injection. A reviewer who knows `skills.py` should find `agent_profiles/` familiar. Deviate only where the spec requires it.
+**Mirror `src/loro_agent/skills.py` throughout.** It is the closest existing subsystem: multi-root discovery, trust labels, digest pinning, install gating, proposal review, and untrusted-context injection. A reviewer who knows `skills.py` should find `agent_profiles/` familiar. Deviate only where the spec requires it.
 
 ---
 
@@ -80,7 +80,7 @@ Do not modify `docs/release-contract.json` guarantees in this work.
 ### New module layout
 
 ```
-src/loro/agent_profiles/
+src/loro_agent/agent_profiles/
     __init__.py          public API surface
     models.py            Pydantic models for AgentProfile and AgentStateDelta
     registry.py          discovery across roots, collision handling, trust assignment
@@ -96,14 +96,14 @@ Touched existing files:
 
 | File | Change |
 | --- | --- |
-| `src/loro/config.py` | Add `AgentProfilesConfig`, wire into `LoroConfig` |
-| `src/loro/runtime.py` | Accept an `EffectiveProfile`, thread it through prompt assembly and tool selection |
-| `src/loro/permissions.py` | Add `intersect(policy, requested)` returning a narrowed `PermissionsConfig` |
-| `src/loro/tool_runtime.py` | Filter the tool set by the effective allow/deny |
-| `src/loro/sessions.py` | Record profile name, revision, and spec digest on `SessionRecord` |
-| `src/loro/cli.py` | `app.add_typer(agents_app, name="agents")`, `--agent` on `run` and `plan` |
-| `src/loro/cli_agents.py` | New CLI module, mirroring `cli_gateway.py` structure |
-| `src/loro/audit/` | New event types |
+| `src/loro_agent/config.py` | Add `AgentProfilesConfig`, wire into `LoroConfig` |
+| `src/loro_agent/runtime.py` | Accept an `EffectiveProfile`, thread it through prompt assembly and tool selection |
+| `src/loro_agent/permissions.py` | Add `intersect(policy, requested)` returning a narrowed `PermissionsConfig` |
+| `src/loro_agent/tool_runtime.py` | Filter the tool set by the effective allow/deny |
+| `src/loro_agent/sessions.py` | Record profile name, revision, and spec digest on `SessionRecord` |
+| `src/loro_agent/cli.py` | `app.add_typer(agents_app, name="agents")`, `--agent` on `run` and `plan` |
+| `src/loro_agent/cli_agents.py` | New CLI module, mirroring `cli_gateway.py` structure |
+| `src/loro_agent/audit/` | New event types |
 
 ### The three type boundaries
 
@@ -146,7 +146,7 @@ Each phase is independently shippable and independently testable. Do not start a
 
 **Goal:** parse, validate, and digest OAP documents. No runtime integration.
 
-1. Vendor `schema/v1/*.json` from the spec repository into `src/loro/agent_profiles/schema/v1/`, or add `open-agent-profile` as a dependency. **Vendoring is recommended**: Loro's supply-chain posture prefers pinned local content, and the schemas are stable within 1.x. Record the source digest in a header comment.
+1. Vendor `schema/v1/*.json` from the spec repository into `src/loro_agent/agent_profiles/schema/v1/`, or add `open-agent-profile` as a dependency. **Vendoring is recommended**: Loro's supply-chain posture prefers pinned local content, and the schemas are stable within 1.x. Record the source digest in a header comment.
 
 2. Define Pydantic models in `models.py` mirroring the schema. Pydantic gives better error messages than raw jsonschema and matches the rest of `config.py`. Validate against the JSON Schema **as well**, in tests, to catch drift between the two.
 
@@ -398,7 +398,7 @@ if not (path == "/state" or path.startswith("/state/")):
 
 Do not add a bypass flag. Do not make it configurable.
 
-4. Atomic write: temp file in the same directory, `fsync` the file, `os.replace`, `fsync` the directory. Reuse `src/loro/fileio.py` if it already provides this; add it there if not, so the rest of Loro benefits.
+4. Atomic write: temp file in the same directory, `fsync` the file, `os.replace`, `fsync` the directory. Reuse `src/loro_agent/fileio.py` if it already provides this; add it there if not, so the rest of Loro benefits.
 
 5. `proposals` route through `ApprovalManager`. A proposal touching `/spec/tools`, `/spec/permissions`, `/spec/memory`, or `/spec/runtime/subagents` is classified **high risk by the applicator**, regardless of what the document claims. Never auto-apply, at any writeback setting including `auto`.
 
@@ -432,7 +432,7 @@ Reuse the skills proposal pattern (`propose` / `review --accept` / `review --rej
 
 ### Phase 7: CLI and docs
 
-`src/loro/cli_agents.py`, mirroring `cli_gateway.py`:
+`src/loro_agent/cli_agents.py`, mirroring `cli_gateway.py`:
 
 ```bash
 loro agents list
@@ -505,7 +505,7 @@ Add an agent-profile surface to `SafetyConfig.surfaces`. State written back is d
 
 ### Compatibility and migrations
 
-Profiles are persistent state. Add them to whatever inventory `src/loro/compatibility.py` tracks, and make sure `src/loro/recovery.py` knows about `.loro/agents/` so a recovery run does not leave orphaned proposals.
+Profiles are persistent state. Add them to whatever inventory `src/loro_agent/compatibility.py` tracks, and make sure `src/loro_agent/recovery.py` knows about `.loro/agents/` so a recovery run does not leave orphaned proposals.
 
 ---
 
@@ -575,4 +575,4 @@ Ten rules. If a change to this plan would violate one of them, the plan is wrong
 - Threat model: `open-agent-profile/spec/v1/security.md`
 - Implementation pitfalls: `open-agent-profile/docs/implementers-guide.md`
 - Reference applicator, worth reading before writing Phase 6: `open-agent-profile/oap/apply.py`
-- Closest existing Loro subsystem: `src/loro/skills.py` and `docs/skills.md`
+- Closest existing Loro subsystem: `src/loro_agent/skills.py` and `docs/skills.md`

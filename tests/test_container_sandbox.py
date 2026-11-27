@@ -10,8 +10,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from loro.config import ContainerSandboxConfig, SandboxConfig, SandboxProfileConfig
-from loro.sandbox import SandboxError, SandboxRunner
+from loro_agent.config import ContainerSandboxConfig, SandboxConfig, SandboxProfileConfig
+from loro_agent.sandbox import SandboxError, SandboxRunner
 
 
 def _config(tmp_path: Path, **profile) -> SandboxConfig:
@@ -31,8 +31,10 @@ def test_container_profile_requires_an_image() -> None:
 
 
 def test_launch_isolates_the_container(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setattr("loro.sandbox.shutil.which", lambda name, path=None: f"/usr/bin/{name}")
-    monkeypatch.setattr("loro.sandbox.container_runtimes", lambda engine: {"runc"})
+    monkeypatch.setattr(
+        "loro_agent.sandbox.shutil.which", lambda name, path=None: f"/usr/bin/{name}"
+    )
+    monkeypatch.setattr("loro_agent.sandbox.container_runtimes", lambda engine: {"runc"})
     (tmp_path / "out").mkdir()
     config = _config(tmp_path, writable_roots=[str(tmp_path / "out")])
     runner = SandboxRunner(
@@ -58,34 +60,38 @@ def test_launch_isolates_the_container(tmp_path: Path, monkeypatch) -> None:
 def test_gvisor_is_used_when_registered_and_required_when_asked(
     tmp_path: Path, monkeypatch
 ) -> None:
-    monkeypatch.setattr("loro.sandbox.shutil.which", lambda name, path=None: f"/usr/bin/{name}")
-    monkeypatch.setattr("loro.sandbox.container_runtimes", lambda engine: {"runc", "runsc"})
+    monkeypatch.setattr(
+        "loro_agent.sandbox.shutil.which", lambda name, path=None: f"/usr/bin/{name}"
+    )
+    monkeypatch.setattr("loro_agent.sandbox.container_runtimes", lambda engine: {"runc", "runsc"})
     runner = SandboxRunner(_config(tmp_path))
     args = runner.prepare(["echo", "hi"], profile_name="controlled-shell", cwd=tmp_path).args
     assert args[args.index("--runtime") + 1] == "runsc"
 
-    monkeypatch.setattr("loro.sandbox.container_runtimes", lambda engine: {"runc"})
+    monkeypatch.setattr("loro_agent.sandbox.container_runtimes", lambda engine: {"runc"})
     required = _config(tmp_path, container=ContainerSandboxConfig(image="alpine", runtime="runsc"))
     with pytest.raises(SandboxError, match="gVisor"):
         SandboxRunner(required).prepare(["echo"], profile_name="controlled-shell", cwd=tmp_path)
 
 
 def test_executable_allowlist_and_missing_engine(tmp_path: Path, monkeypatch) -> None:
-    monkeypatch.setattr("loro.sandbox.shutil.which", lambda name, path=None: f"/usr/bin/{name}")
-    monkeypatch.setattr("loro.sandbox.container_runtimes", lambda engine: set())
+    monkeypatch.setattr(
+        "loro_agent.sandbox.shutil.which", lambda name, path=None: f"/usr/bin/{name}"
+    )
+    monkeypatch.setattr("loro_agent.sandbox.container_runtimes", lambda engine: set())
     runner = SandboxRunner(_config(tmp_path))
     with pytest.raises(SandboxError, match="not allowed"):
         runner.prepare(["curl", "x"], profile_name="controlled-shell", cwd=tmp_path)
     with pytest.raises(SandboxError, match="not allowed"):
         runner.prepare(["/workspace/evil", "x"], profile_name="controlled-shell", cwd=tmp_path)
-    monkeypatch.setattr("loro.sandbox.shutil.which", lambda name, path=None: None)
+    monkeypatch.setattr("loro_agent.sandbox.shutil.which", lambda name, path=None: None)
     with pytest.raises(SandboxError, match="not installed"):
         runner.prepare(["echo"], profile_name="controlled-shell", cwd=tmp_path)
 
 
 def test_diagnosis_is_honest_about_the_boundary(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setattr(
-        "loro.sandbox.container_diagnosis",
+        "loro_agent.sandbox.container_diagnosis",
         lambda profile: {
             "engine": "docker",
             "engine_available": True,

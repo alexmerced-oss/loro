@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from loro.config import SharedMemoryConfig
-from loro.recovery import (
+from loro_agent.config import SharedMemoryConfig
+from loro_agent.recovery import (
     _postgres_environment,
     create_postgres_backup,
     restore_postgres_backup,

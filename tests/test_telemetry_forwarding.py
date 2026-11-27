@@ -10,10 +10,10 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from loro.audit import AuditLogger
-from loro.audit.forwarding import SyslogForwarder, to_cef, to_ocsf
-from loro.cli import app
-from loro.config import (
+from loro_agent.audit import AuditLogger
+from loro_agent.audit.forwarding import SyslogForwarder, to_cef, to_ocsf
+from loro_agent.cli import app
+from loro_agent.config import (
     AuditConfig,
     AuditForwardConfig,
     LocalMemoryConfig,
@@ -22,9 +22,9 @@ from loro.config import (
     RuntimeConfig,
     TelemetryConfig,
 )
-from loro.runtime import AgentRuntime
-from loro.sessions import SessionConfig
-from loro.telemetry import Telemetry
+from loro_agent.runtime import AgentRuntime
+from loro_agent.sessions import SessionConfig
+from loro_agent.telemetry import Telemetry
 
 pytest.importorskip("opentelemetry.sdk")
 
@@ -105,7 +105,7 @@ def test_telemetry_is_a_no_op_when_disabled_or_not_installed(monkeypatch) -> Non
     with disabled.span("x") as span:
         assert span is None
     disabled.count("runs")
-    monkeypatch.setattr("loro.telemetry.otel_available", lambda: False)
+    monkeypatch.setattr("loro_agent.telemetry.otel_available", lambda: False)
     missing = Telemetry(TelemetryConfig(enabled=True))
     assert not missing.enabled
     assert "loro-agent[otel]" in missing.reason

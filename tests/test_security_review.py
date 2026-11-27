@@ -10,12 +10,17 @@ from pathlib import Path
 
 import pytest
 
-from loro.config import ContainerSandboxConfig, OIDCConfig, SandboxConfig, SandboxProfileConfig
-from loro.oidc import OIDCError, OIDCProvider
-from loro.sandbox import SandboxError, SandboxRunner
-from loro.tools.patching import PatchError, apply_patch
-from loro.tools.web_fetch import public_address
-from loro.webui.auth import safe_next
+from loro_agent.config import (
+    ContainerSandboxConfig,
+    OIDCConfig,
+    SandboxConfig,
+    SandboxProfileConfig,
+)
+from loro_agent.oidc import OIDCError, OIDCProvider
+from loro_agent.sandbox import SandboxError, SandboxRunner
+from loro_agent.tools.patching import PatchError, apply_patch
+from loro_agent.tools.web_fetch import public_address
+from loro_agent.webui.auth import safe_next
 
 
 @pytest.mark.parametrize(
@@ -75,8 +80,8 @@ def test_rename_cannot_read_a_file_outside_the_workspace(tmp_path: Path) -> None
 
 
 def test_dry_run_respects_read_denials(tmp_path: Path) -> None:
-    from loro.config import LoroConfig, PermissionsConfig
-    from loro.tool_runtime import ToolCall, ToolRegistry
+    from loro_agent.config import LoroConfig, PermissionsConfig
+    from loro_agent.tool_runtime import ToolCall, ToolRegistry
 
     (tmp_path / "a.txt").write_text("private line\n")
     config = LoroConfig(permissions=PermissionsConfig(edit="deny"))
@@ -103,8 +108,10 @@ def _container(tmp_path: Path) -> SandboxRunner:
 
 
 def test_container_env_values_never_reach_the_command_line(tmp_path, monkeypatch) -> None:
-    monkeypatch.setattr("loro.sandbox.shutil.which", lambda name, path=None: f"/usr/bin/{name}")
-    monkeypatch.setattr("loro.sandbox.container_runtimes", lambda engine: set())
+    monkeypatch.setattr(
+        "loro_agent.sandbox.shutil.which", lambda name, path=None: f"/usr/bin/{name}"
+    )
+    monkeypatch.setattr("loro_agent.sandbox.container_runtimes", lambda engine: set())
     launch = _container(tmp_path).prepare(
         ["cat", "x"], profile_name="controlled-shell", cwd=tmp_path
     )
@@ -114,8 +121,10 @@ def test_container_env_values_never_reach_the_command_line(tmp_path, monkeypatch
 
 
 def test_container_refuses_to_mount_home_root_or_odd_paths(tmp_path, monkeypatch) -> None:
-    monkeypatch.setattr("loro.sandbox.shutil.which", lambda name, path=None: f"/usr/bin/{name}")
-    monkeypatch.setattr("loro.sandbox.container_runtimes", lambda engine: set())
+    monkeypatch.setattr(
+        "loro_agent.sandbox.shutil.which", lambda name, path=None: f"/usr/bin/{name}"
+    )
+    monkeypatch.setattr("loro_agent.sandbox.container_runtimes", lambda engine: set())
     runner = _container(tmp_path)
     for cwd in (Path("/"), Path.home()):
         with pytest.raises(SandboxError, match="Refusing to mount"):
@@ -130,8 +139,8 @@ def test_spans_never_record_exception_messages() -> None:
     pytest.importorskip("opentelemetry.sdk")
     from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
-    from loro.config import TelemetryConfig
-    from loro.telemetry import Telemetry
+    from loro_agent.config import TelemetryConfig
+    from loro_agent.telemetry import Telemetry
 
     exporter = InMemorySpanExporter()
     telemetry = Telemetry(TelemetryConfig(enabled=True, exporter="none"), span_exporter=exporter)
@@ -147,7 +156,7 @@ def test_spans_never_record_exception_messages() -> None:
 
 
 def test_evidence_verify_rejects_hostile_archives_before_reading(tmp_path: Path) -> None:
-    from loro.evidence import verify_bundle
+    from loro_agent.evidence import verify_bundle
 
     bundle = tmp_path / "hostile.zip"
     buffer = io.BytesIO()
@@ -172,7 +181,7 @@ def test_symlinked_patch_targets_stay_confined(tmp_path: Path) -> None:
 
 
 def test_cef_header_fields_cannot_inject_records() -> None:
-    from loro.audit.forwarding import to_cef
+    from loro_agent.audit.forwarding import to_cef
 
     line = to_cef({"event_type": "tool.call\r\nCEF:0|forged", "tool": "x"})
     assert "\r" not in line and "\n" not in line
@@ -194,14 +203,14 @@ def test_cef_header_fields_cannot_inject_records() -> None:
     ],
 )
 def test_test_runner_refuses_arguments_that_escape_the_run(tmp_path, runner, extra) -> None:
-    from loro.tools.test_runner import build_command
+    from loro_agent.tools.test_runner import build_command
 
     with pytest.raises(ValueError, match="refused"):
         build_command(tmp_path, runner, extra)
 
 
 def test_test_runner_keeps_ordinary_selectors(tmp_path) -> None:
-    from loro.tools.test_runner import build_command
+    from loro_agent.tools.test_runner import build_command
 
     args = build_command(tmp_path, "pytest", ["tests/test_a.py::test_b", "-k", "fast", "-x"]).args
     assert args[-4:] == ["tests/test_a.py::test_b", "-k", "fast", "-x"]

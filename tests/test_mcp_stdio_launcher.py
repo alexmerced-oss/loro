@@ -11,7 +11,7 @@ def test_stdio_launcher_clears_unapproved_environment() -> None:
     command = [
         sys.executable,
         "-m",
-        "loro.mcp.stdio_launcher",
+        "loro_agent.mcp.stdio_launcher",
         "MCP_ALLOWED",
         "--",
         sys.executable,
@@ -39,7 +39,7 @@ def test_stdio_launcher_rejects_missing_environment() -> None:
         [
             sys.executable,
             "-m",
-            "loro.mcp.stdio_launcher",
+            "loro_agent.mcp.stdio_launcher",
             "MISSING_VALUE",
             "--",
             sys.executable,

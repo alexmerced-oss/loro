@@ -3,9 +3,9 @@ import tomllib
 import yaml
 from typer.testing import CliRunner
 
-from loro.agent_profiles import AgentProfileRegistry, build_effective_profile
-from loro.cli import _runtime, app
-from loro.config import load_config
+from loro_agent.agent_profiles import AgentProfileRegistry, build_effective_profile
+from loro_agent.cli import _runtime, app
+from loro_agent.config import load_config
 
 
 def _configure_environment(tmp_path, monkeypatch) -> None:

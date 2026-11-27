@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import inspect
 
-from loro.agraph.execute import GraphExecutor
-from loro.agraph.generate import generate_graph
-from loro.agraph.plan import build_plan
-from loro.config import LoroConfig
+from loro_agent.agraph.execute import GraphExecutor
+from loro_agent.agraph.generate import generate_graph
+from loro_agent.agraph.plan import build_plan
+from loro_agent.config import LoroConfig
 
 
 def test_failure_policy_matrix_is_bounded_and_explicit() -> None:

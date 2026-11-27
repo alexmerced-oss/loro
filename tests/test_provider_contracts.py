@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from loro import __version__
-from loro.budgets import _usage_tokens
-from loro.config import ModelConfig
-from loro.model_tools import parse_provider_tool_calls
-from loro.models import (
+from loro_agent import __version__
+from loro_agent.budgets import _usage_tokens
+from loro_agent.config import ModelConfig
+from loro_agent.model_tools import parse_provider_tool_calls
+from loro_agent.models import (
     AnthropicClient,
     GeminiClient,
     ModelMessage,
@@ -18,7 +18,7 @@ from loro.models import (
     ModelResponse,
     OpenAICompatibleClient,
 )
-from loro.provider_contracts import ProviderContractError, validate_provider_contracts
+from loro_agent.provider_contracts import ProviderContractError, validate_provider_contracts
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures" / "providers"
@@ -131,7 +131,7 @@ def test_sanitized_gemini_and_bedrock_stream_fallback_contracts(
     monkeypatch.setattr(gemini, "_send", lambda _request: payload)
     assert "".join(gemini.stream([ModelMessage(role="user", content="fixture")])) == "fixture-ok"
 
-    from loro.models import BedrockClient
+    from loro_agent.models import BedrockClient
 
     bedrock = BedrockClient(ModelConfig(provider="bedrock", model="fixture-model"))
     monkeypatch.setattr(

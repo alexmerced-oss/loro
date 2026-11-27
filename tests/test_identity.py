@@ -1,7 +1,7 @@
 import pytest
 
-from loro.config import IdentityConfig
-from loro.identity import (
+from loro_agent.config import IdentityConfig
+from loro_agent.identity import (
     IdentityConfigurationError,
     build_identity_context,
     diagnose_identity,
@@ -10,7 +10,7 @@ from loro.identity import (
 
 
 def test_default_identity_uses_local_user(monkeypatch) -> None:
-    monkeypatch.setattr("loro.identity.getpass.getuser", lambda: "alex")
+    monkeypatch.setattr("loro_agent.identity.getpass.getuser", lambda: "alex")
 
     identity = resolve_identity(IdentityConfig(), environ={})
 
@@ -68,7 +68,7 @@ def test_config_identity_fields_override_environment() -> None:
 
 
 def test_custom_environment_prefix_and_disabled_environment(monkeypatch) -> None:
-    monkeypatch.setattr("loro.identity.getpass.getuser", lambda: "local-user")
+    monkeypatch.setattr("loro_agent.identity.getpass.getuser", lambda: "local-user")
     configured = resolve_identity(
         IdentityConfig(environment_prefix="CORP_"),
         environ={"CORP_SUBJECT": "corp-user"},

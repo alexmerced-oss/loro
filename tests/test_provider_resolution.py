@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from loro.config import ModelConfig
-from loro.models import ModelMessage, ModelProviderError, create_model_client
+from loro_agent.config import ModelConfig
+from loro_agent.models import ModelMessage, ModelProviderError, create_model_client
 
 MESSAGES = [ModelMessage(role="user", content="hi")]
 

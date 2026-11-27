@@ -1,7 +1,7 @@
 import pytest
 
-from loro.config import SessionConfig
-from loro.sessions import SessionRecord, SessionStore
+from loro_agent.config import SessionConfig
+from loro_agent.sessions import SessionRecord, SessionStore
 
 
 def test_session_store_roundtrip(tmp_path) -> None:

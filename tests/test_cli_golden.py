@@ -17,7 +17,7 @@ import pytest
 from typer.main import get_command
 from typer.testing import CliRunner
 
-from loro.cli import app
+from loro_agent.cli import app
 
 GOLDEN = Path(__file__).parent / "golden"
 UPDATE = os.environ.get("LORO_UPDATE_GOLDEN") == "1"

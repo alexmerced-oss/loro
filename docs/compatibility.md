@@ -36,3 +36,7 @@ releases.
 The generated [release contract](release-contract.json) is enforced in CI. After the `0.14`
 stabilization freeze, changing a captured command, schema, protocol, support classification, matrix,
 or reference deployment requires explicit regeneration and review.
+
+## Python import namespace
+
+Import the agent package as `loro_agent`. The `loro-agent` distribution continues to provide the `loro` and `loro-webmcp` commands. Update Python plugins and scripts that imported `loro` directly. The separate Loro CRDT distribution uses the `loro` Python namespace.

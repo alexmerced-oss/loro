@@ -10,22 +10,22 @@ from typing import Any
 import pytest
 from typer.testing import CliRunner
 
-from loro.config import (
+from loro_agent.config import (
     MCPConfig,
     MCPCredentialProfileConfig,
     MCPServerConfig,
     SandboxConfig,
     SandboxProfileConfig,
 )
-from loro.mcp.client import MCPClientError, MCPProtocolError, MCPService
-from loro.mcp.registry import MCPRegistry, MCPRegistryError, diagnose_mcp
-from loro.mcp.security import (
+from loro_agent.mcp.client import MCPClientError, MCPProtocolError, MCPService
+from loro_agent.mcp.registry import MCPRegistry, MCPRegistryError, diagnose_mcp
+from loro_agent.mcp.security import (
     MCPTransportPolicyError,
     credential_environment,
     dynamic_registration_guard,
     enforce_server_policy,
 )
-from loro.sandbox import SandboxError
+from loro_agent.sandbox import SandboxError
 
 
 class FakeMCPClient:
@@ -228,7 +228,7 @@ async def test_mcp_service_normalizes_transport_timeout() -> None:
 
 
 def test_mcp_doctor_reports_missing_environment(monkeypatch) -> None:
-    monkeypatch.setattr("loro.mcp.registry._mcp_sdk_version", lambda: "2.0.0")
+    monkeypatch.setattr("loro_agent.mcp.registry._mcp_sdk_version", lambda: "2.0.0")
     config = MCPConfig(
         enabled=True,
         servers={
@@ -310,7 +310,7 @@ def test_mcp_config_requires_declared_credential_profiles() -> None:
 
 
 def test_mcp_cli_add_and_list(tmp_path, monkeypatch) -> None:
-    from loro.cli import app
+    from loro_agent.cli import app
 
     output = tmp_path / "config.toml"
     monkeypatch.setenv(
@@ -351,7 +351,7 @@ def test_mcp_cli_add_and_list(tmp_path, monkeypatch) -> None:
 
 
 def test_mcp_cli_configures_environment_backed_auth_profile(tmp_path, monkeypatch) -> None:
-    from loro.cli import app
+    from loro_agent.cli import app
 
     output = tmp_path / "config.toml"
     monkeypatch.setenv(
@@ -390,11 +390,11 @@ def test_mcp_cli_configures_environment_backed_auth_profile(tmp_path, monkeypatc
 
 
 def test_mcp_cli_call_requires_and_records_explicit_approval(tmp_path, monkeypatch) -> None:
-    from loro.cli import app
+    from loro_agent.cli import app
 
     client = FakeMCPClient()
     service = MCPService(mcp_config(), client_factory=fake_factory(client))
-    monkeypatch.setattr("loro.cli.mcp._mcp_service", lambda: service)
+    monkeypatch.setattr("loro_agent.cli.mcp._mcp_service", lambda: service)
     monkeypatch.setenv(
         "LORO_CONFIG_CONTENT",
         "[mcp]\nenabled = true\n"
@@ -418,7 +418,7 @@ def test_mcp_cli_call_requires_and_records_explicit_approval(tmp_path, monkeypat
 
 
 def test_mcp_cli_read_honors_deny_rule(tmp_path, monkeypatch) -> None:
-    from loro.cli import app
+    from loro_agent.cli import app
 
     monkeypatch.setenv(
         "LORO_CONFIG_CONTENT",

@@ -2,7 +2,7 @@ from subprocess import run
 
 import pytest
 
-from loro.config import (
+from loro_agent.config import (
     ApprovalsConfig,
     LocalMemoryConfig,
     LoroConfig,
@@ -15,9 +15,9 @@ from loro.config import (
     SafetyConfig,
     SharedMemoryConfig,
 )
-from loro.memory.local import LocalMemoryStore
-from loro.sandbox import SandboxResult
-from loro.tool_runtime import ToolRegistry, parse_tool_calls
+from loro_agent.memory.local import LocalMemoryStore
+from loro_agent.sandbox import SandboxResult
+from loro_agent.tool_runtime import ToolRegistry, parse_tool_calls
 
 
 def _artifact_config(**overrides) -> LoroConfig:
@@ -458,7 +458,7 @@ def test_tool_registry_polaris_readonly(monkeypatch) -> None:
             output_truncated=False,
         )
 
-    monkeypatch.setattr("loro.sandbox.SandboxRunner.run", fake_run)
+    monkeypatch.setattr("loro_agent.sandbox.SandboxRunner.run", fake_run)
     call = parse_tool_calls('@tool polaris.readonly {"args": ["catalogs", "list"]}')[0]
     result = ToolRegistry(
         LoroConfig(polaris=PolarisConfig(enabled=True, cli_path="polaris"))

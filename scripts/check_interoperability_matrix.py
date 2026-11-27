@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from loro.provider_contracts import ProviderContractError, validate_provider_contracts
+from loro_agent.provider_contracts import ProviderContractError, validate_provider_contracts
 
 ROOT = Path(__file__).resolve().parents[1]
 

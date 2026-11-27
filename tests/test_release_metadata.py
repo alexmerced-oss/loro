@@ -23,7 +23,7 @@ def tree(tmp_path: Path) -> Path:
     for relative in (
         "pyproject.toml",
         "README.md",
-        "src/loro/__init__.py",
+        "src/loro_agent/_version.py",
         "webui/package.json",
         "webui/package-lock.json",
         "docs/release-contract.json",

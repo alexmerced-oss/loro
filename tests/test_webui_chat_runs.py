@@ -12,14 +12,14 @@ from pathlib import Path
 
 import pytest
 
-from loro.webui.services import MAX_RETAINED_RUNS, RunHandle
+from loro_agent.webui.services import MAX_RETAINED_RUNS, RunHandle
 
 
 def _manager():
     """A run manager with only its registry, so no real turn is started."""
     import threading
 
-    from loro.webui.services import RunManager
+    from loro_agent.webui.services import RunManager
 
     manager = RunManager.__new__(RunManager)
     manager.handles = {}
@@ -86,7 +86,7 @@ def test_a_snapshot_carries_the_cursor_and_state() -> None:
 def test_a_snapshot_reports_an_approval_still_waiting() -> None:
     """A reattaching browser must re-render it, or the run waits on a question
     nobody can see."""
-    from loro.webui.services import ApprovalDecision
+    from loro_agent.webui.services import ApprovalDecision
 
     handle = RunHandle("run-1", "conv-1")
     handle.approvals["ask-1"] = ApprovalDecision(scope=None)

@@ -6,17 +6,17 @@ import sys
 from pathlib import Path
 
 THRESHOLDS = {
-    "src/loro/approvals.py": 85.0,
-    "src/loro/agent_profiles/": 75.0,
-    "src/loro/audit/": 85.0,
-    "src/loro/budgets.py": 90.0,
-    "src/loro/credentials.py": 75.0,
-    "src/loro/data_protection.py": 85.0,
-    "src/loro/identity.py": 90.0,
-    "src/loro/gateway/": 55.0,
-    "src/loro/resources.py": 85.0,
-    "src/loro/sandbox.py": 70.0,
-    "src/loro/skill_compat.py": 75.0,
+    "src/loro_agent/approvals.py": 85.0,
+    "src/loro_agent/agent_profiles/": 75.0,
+    "src/loro_agent/audit/": 85.0,
+    "src/loro_agent/budgets.py": 90.0,
+    "src/loro_agent/credentials.py": 75.0,
+    "src/loro_agent/data_protection.py": 85.0,
+    "src/loro_agent/identity.py": 90.0,
+    "src/loro_agent/gateway/": 55.0,
+    "src/loro_agent/resources.py": 85.0,
+    "src/loro_agent/sandbox.py": 70.0,
+    "src/loro_agent/skill_compat.py": 75.0,
 }
 
 

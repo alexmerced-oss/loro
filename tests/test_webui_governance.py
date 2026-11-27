@@ -14,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from loro.webui.governance import GovernanceService
+from loro_agent.webui.governance import GovernanceService
 
 
 @pytest.fixture
@@ -154,7 +154,7 @@ def test_audit_filters_by_event_type(workspace: Path, monkeypatch) -> None:
 
 def test_audit_never_returns_an_unbounded_window(workspace: Path, monkeypatch) -> None:
     """A ledger grows without bound; the browser gets a window of it."""
-    from loro.webui.governance import MAX_EVENTS
+    from loro_agent.webui.governance import MAX_EVENTS
 
     ledger = workspace / "audit.jsonl"
     _chained_audit(ledger, count=40)
@@ -180,7 +180,7 @@ def test_a_non_jsonl_sink_explains_itself(workspace: Path, monkeypatch) -> None:
 def _config_with_audit(path: Path, sink: str = "jsonl") -> Any:
     from types import SimpleNamespace
 
-    from loro.config import load_config
+    from loro_agent.config import load_config
 
     config = load_config(path.parent)
     return SimpleNamespace(
@@ -202,7 +202,7 @@ def test_status_reads_the_identity_field_names_that_exist(workspace: Path) -> No
     """
     from types import SimpleNamespace
 
-    from loro.webui import governance as module
+    from loro_agent.webui import governance as module
 
     service = GovernanceService(workspace)
     identity = SimpleNamespace(
@@ -218,7 +218,7 @@ def test_status_reads_the_identity_field_names_that_exist(workspace: Path) -> No
         "diagnose_identity": lambda _c: SimpleNamespace(ok=True, issues=[]),
         "resolve_identity": lambda _c: identity,
     }
-    import loro.identity as identity_module
+    import loro_agent.identity as identity_module
 
     original = {name: getattr(identity_module, name) for name in monkey}
     for name, value in monkey.items():

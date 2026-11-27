@@ -7,15 +7,15 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from loro.cli import app
-from loro.config import LoroConfig, SkillsConfig
-from loro.skill_compat import (
+from loro_agent.cli import app
+from loro_agent.config import LoroConfig, SkillsConfig
+from loro_agent.skill_compat import (
     SkillCompatibilityError,
     apply_mcp_import,
     import_compatible_skills,
     inspect_compatibility,
 )
-from loro.skills import SkillRegistry
+from loro_agent.skills import SkillRegistry
 
 FIXTURES = Path(__file__).parent / "fixtures" / "compat"
 

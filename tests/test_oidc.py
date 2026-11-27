@@ -7,9 +7,9 @@ import time
 import pytest
 from pydantic import ValidationError
 
-from loro.config import IdentityConfig, OIDCConfig
-from loro.identity import IdentityConfigurationError, resolve_identity
-from loro.oidc import OIDCError, OIDCProvider, require_secure_url
+from loro_agent.config import IdentityConfig, OIDCConfig
+from loro_agent.identity import IdentityConfigurationError, resolve_identity
+from loro_agent.oidc import OIDCError, OIDCProvider, require_secure_url
 
 
 def _provider(idp, **overrides) -> OIDCProvider:

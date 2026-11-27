@@ -17,18 +17,18 @@ from oap.validate import profile_digest as reference_profile_digest
 from oap.validate import spec_digest as reference_spec_digest
 from typer.testing import CliRunner
 
-from loro.agent_profiles import AgentProfileRegistry, load_path
-from loro.agent_profiles.delta import apply_delta, create_delta
-from loro.agent_profiles.digest import (
+from loro_agent.agent_profiles import AgentProfileRegistry, load_path
+from loro_agent.agent_profiles.delta import apply_delta, create_delta
+from loro_agent.agent_profiles.digest import (
     canonical_json,
     legacy_spec_digest,
     match_spec_digest,
     profile_digest,
     spec_digest,
 )
-from loro.agent_profiles.errors import ConflictError
-from loro.cli import app
-from loro.config import LoroConfig
+from loro_agent.agent_profiles.errors import ConflictError
+from loro_agent.cli import app
+from loro_agent.config import LoroConfig
 
 FIXTURES = sorted((Path(__file__).parent / "fixtures" / "oap").glob("*.agent.*"))
 
@@ -68,7 +68,7 @@ def _config(tmp_path: Path) -> LoroConfig:
 
 def _create(tmp_path: Path, monkeypatch, name: str = "reviewer") -> Path:
     config = _config(tmp_path)
-    monkeypatch.setattr("loro.cli.agents.load_config", lambda: config)
+    monkeypatch.setattr("loro_agent.cli.agents.load_config", lambda: config)
     result = CliRunner().invoke(
         app, ["agents", "create", name, "--output-dir", str(tmp_path / "agents")]
     )
@@ -122,8 +122,8 @@ def test_a_legacy_delta_digest_is_accepted_and_audited(tmp_path, monkeypatch) ->
 
 
 def test_a_conversation_pinned_with_a_legacy_digest_is_restamped(tmp_path, monkeypatch) -> None:
-    from loro.webui import services
-    from loro.webui.conversations import ConversationStore
+    from loro_agent.webui import services
+    from loro_agent.webui.conversations import ConversationStore
 
     _create(tmp_path, monkeypatch)
     config = _config(tmp_path)

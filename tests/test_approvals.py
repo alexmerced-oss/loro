@@ -6,16 +6,16 @@ from pathlib import Path
 
 import pytest
 
-from loro.aais_bridge import AAISBridge
-from loro.approvals import (
+from loro_agent.aais_bridge import AAISBridge
+from loro_agent.approvals import (
     ApprovalError,
     ApprovalExpiredError,
     ApprovalManager,
     ApprovalReplayError,
     JsonApprovalStore,
 )
-from loro.config import ApprovalsConfig
-from loro.identity import IdentityContext
+from loro_agent.config import ApprovalsConfig
+from loro_agent.identity import IdentityContext
 
 
 def test_one_time_approval_is_bound_and_cannot_be_replayed() -> None:

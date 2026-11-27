@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "loro-agent"
-version = "0.23.0"
+version = "0.23.1"
 description = "Enterprise memory-sharing CLI agent harness for coding, governed data, and productivity work."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -110,8 +110,8 @@ dev = [
 ]
 
 [project.scripts]
-loro = "loro.cli:app"
-loro-webmcp = "loro.webmcp_server:main"
+loro = "loro_agent.cli:app"
+loro-webmcp = "loro_agent.webmcp_server:main"
 
 [project.urls]
 Homepage = "https://github.com/alexmerced-oss/loro"
@@ -120,15 +120,15 @@ Repository = "https://github.com/alexmerced-oss/loro"
 Issues = "https://github.com/alexmerced-oss/loro/issues"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/loro"]
+packages = ["src/loro_agent"]
 
 [tool.hatch.build.targets.wheel.force-include]
-"skills/agentic-graph" = "loro/bundled_skills/agentic-graph"
-"skills/oap-profile-authoring" = "loro/bundled_skills/oap-profile-authoring"
-"skills/alexmerced-webmcp" = "loro/bundled_skills/alexmerced-webmcp"
-"docs/interoperability-matrix.json" = "loro/contracts/interoperability-matrix.json"
-"docs/release-contract.json" = "loro/contracts/release-contract.json"
-"tests/fixtures/providers" = "loro/contracts/providers"
+"skills/agentic-graph" = "loro_agent/bundled_skills/agentic-graph"
+"skills/oap-profile-authoring" = "loro_agent/bundled_skills/oap-profile-authoring"
+"skills/alexmerced-webmcp" = "loro_agent/bundled_skills/alexmerced-webmcp"
+"docs/interoperability-matrix.json" = "loro_agent/contracts/interoperability-matrix.json"
+"docs/release-contract.json" = "loro_agent/contracts/release-contract.json"
+"tests/fixtures/providers" = "loro_agent/contracts/providers"
 
 [tool.hatch.build.targets.sdist]
 exclude = [
@@ -145,7 +145,7 @@ target-version = "py311"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.per-file-ignores]
-"src/loro/agraph/reference_validator.py" = ["E501"]
+"src/loro_agent/agraph/reference_validator.py" = ["E501"]
 
 [tool.bandit]
 exclude_dirs = ["tests"]
@@ -157,7 +157,7 @@ skips = ["B404"]
 # listed module starts passing (remove it) or an unlisted module starts failing (fix it), so
 # the list can only shrink. Do not add modules to it.
 python_version = "3.11"
-files = ["src/loro"]
+files = ["src/loro_agent"]
 ignore_missing_imports = true
 warn_redundant_casts = true
 no_implicit_optional = true
@@ -165,26 +165,26 @@ check_untyped_defs = true
 
 [[tool.mypy.overrides]]
 module = [
-  "loro.agent_profiles.compat",
-  "loro.agent_profiles.delta",
-  "loro.agraph.execute",
-  "loro.agraph.expressions",
-  "loro.agraph.generate",
-  "loro.agraph.routing",
-  "loro.agraph.validate",
-  "loro.artifacts.documents",
-  "loro.artifacts.presentations",
-  "loro.mcp.client",
-  "loro.mcp.server",
-  "loro.mcp.tasks",
-  "loro.memory.iceberg",
-  "loro.memory.operations",
-  "loro.provider_contracts",
-  "loro.skill_compat",
-  "loro.webmcp_bridge",
-  "loro.webmcp_server",
-  "loro.webui.governance",
-  "loro.webui.graphs",
+  "loro_agent.agent_profiles.compat",
+  "loro_agent.agent_profiles.delta",
+  "loro_agent.agraph.execute",
+  "loro_agent.agraph.expressions",
+  "loro_agent.agraph.generate",
+  "loro_agent.agraph.routing",
+  "loro_agent.agraph.validate",
+  "loro_agent.artifacts.documents",
+  "loro_agent.artifacts.presentations",
+  "loro_agent.mcp.client",
+  "loro_agent.mcp.server",
+  "loro_agent.mcp.tasks",
+  "loro_agent.memory.iceberg",
+  "loro_agent.memory.operations",
+  "loro_agent.provider_contracts",
+  "loro_agent.skill_compat",
+  "loro_agent.webmcp_bridge",
+  "loro_agent.webmcp_server",
+  "loro_agent.webui.governance",
+  "loro_agent.webui.graphs",
 ]
 ignore_errors = true
 
@@ -205,7 +205,7 @@ markers = [
 
 [tool.coverage.run]
 branch = true
-source = ["loro"]
+source = ["loro_agent"]
 
 [tool.coverage.report]
 show_missing = true

@@ -18,7 +18,7 @@ def test_license_file_pyproject_and_classifier_agree_on_apache() -> None:
 
 
 def test_upstream_notes_name_the_ags_license_correctly() -> None:
-    upstream = (ROOT / "src" / "loro" / "agraph" / "UPSTREAM.md").read_text(encoding="utf-8")
+    upstream = (ROOT / "src" / "loro_agent" / "agraph" / "UPSTREAM.md").read_text(encoding="utf-8")
     assert "Apache License 2.0" in upstream
     assert not re.search(r"\bMIT\b", upstream)
 

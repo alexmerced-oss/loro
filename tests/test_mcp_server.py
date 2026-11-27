@@ -4,8 +4,8 @@ from typing import Any
 import pytest
 import yaml
 
-from loro.agraph.generate import generate_graph
-from loro.config import (
+from loro_agent.agraph.generate import generate_graph
+from loro_agent.config import (
     AuditConfig,
     LoroConfig,
     MCPConfig,
@@ -13,8 +13,8 @@ from loro.config import (
     MCPServerModeConfig,
     PermissionsConfig,
 )
-from loro.mcp.client import MCPService
-from loro.mcp.server import (
+from loro_agent.mcp.client import MCPService
+from loro_agent.mcp.server import (
     LoroMCPServerCatalog,
     MCPServerModeError,
     build_mcp_server,
@@ -102,7 +102,7 @@ def test_build_mcp_server_registers_tools_resources_and_prompts(tmp_path, monkey
 
             return register
 
-    monkeypatch.setattr("loro.mcp.server._official_server_type", lambda: FakeServer)
+    monkeypatch.setattr("loro_agent.mcp.server._official_server_type", lambda: FakeServer)
     server = build_mcp_server(server_config(tmp_path, ["file.read", "git.status"]))
 
     assert set(server.tools) == {"file_read", "git_status"}
@@ -116,7 +116,7 @@ def test_mcp_server_requires_optional_sdk(tmp_path, monkeypatch) -> None:
     def missing_sdk():
         raise MCPServerModeError("optional dependency")
 
-    monkeypatch.setattr("loro.mcp.server._official_server_type", missing_sdk)
+    monkeypatch.setattr("loro_agent.mcp.server._official_server_type", missing_sdk)
     with pytest.raises(MCPServerModeError, match="optional dependency"):
         build_mcp_server(server_config(tmp_path, []))
 

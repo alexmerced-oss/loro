@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typer.testing import CliRunner
 
-from loro.cli import app
+from loro_agent.cli import app
 
 
 def test_interactive_platform_prompt_rejects_unknown_platforms(tmp_path, monkeypatch) -> None:

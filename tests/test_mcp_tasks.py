@@ -6,10 +6,10 @@ from typing import Any
 import pytest
 from typer.testing import CliRunner
 
-from loro.config import MCPConfig, MCPExtensionConfig, MCPServerConfig
-from loro.mcp.client import MCPService, MCPTaskApprovalError
-from loro.mcp.extensions import TASKS_EXTENSION_ID, MCPExtensionRegistry
-from loro.mcp.tasks import MCPTaskError, MCPTaskStore
+from loro_agent.config import MCPConfig, MCPExtensionConfig, MCPServerConfig
+from loro_agent.mcp.client import MCPService, MCPTaskApprovalError
+from loro_agent.mcp.extensions import TASKS_EXTENSION_ID, MCPExtensionRegistry
+from loro_agent.mcp.tasks import MCPTaskError, MCPTaskStore
 
 
 def task_config(tmp_path, *, extension_id: str = TASKS_EXTENSION_ID) -> MCPConfig:
@@ -230,7 +230,7 @@ def test_task_store_rejects_terminal_status_regression(tmp_path) -> None:
 
 
 def test_cli_task_cancellation_preserves_audit_continuity(tmp_path, monkeypatch) -> None:
-    from loro.cli import app
+    from loro_agent.cli import app
 
     client = FakeTaskClient()
     config = task_config(tmp_path)
@@ -240,7 +240,7 @@ def test_cli_task_cancellation_preserves_audit_continuity(tmp_path, monkeypatch)
         operation="tools/call",
         remote=task_payload(status="working"),
     )
-    monkeypatch.setattr("loro.cli.mcp._mcp_service", lambda: service)
+    monkeypatch.setattr("loro_agent.cli.mcp._mcp_service", lambda: service)
     monkeypatch.setenv(
         "LORO_CONFIG_CONTENT",
         "[mcp]\nenabled = true\n"
@@ -263,8 +263,8 @@ def test_cli_task_cancellation_preserves_audit_continuity(tmp_path, monkeypatch)
 
 
 def test_cli_registers_and_attaches_tasks_extension(tmp_path, monkeypatch) -> None:
-    from loro.cli import app
-    from loro.config import load_config
+    from loro_agent.cli import app
+    from loro_agent.config import load_config
 
     output = tmp_path / "config.toml"
     monkeypatch.setenv("LORO_CONFIG_CONTENT", f'[audit]\npath = "{tmp_path / "audit.jsonl"}"\n')
@@ -311,8 +311,8 @@ def test_cli_registers_and_attaches_tasks_extension(tmp_path, monkeypatch) -> No
 
 
 def test_mcp_setup_wizard_can_enable_tasks_extension(tmp_path, monkeypatch) -> None:
-    from loro.cli import app
-    from loro.config import load_config
+    from loro_agent.cli import app
+    from loro_agent.config import load_config
 
     output = tmp_path / "config.toml"
     monkeypatch.setenv("LORO_CONFIG_CONTENT", f'[audit]\npath = "{tmp_path / "audit.jsonl"}"\n')

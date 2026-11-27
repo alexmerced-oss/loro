@@ -6,16 +6,16 @@ from types import SimpleNamespace
 
 import pytest
 
-from loro.config import (
+from loro_agent.config import (
     MCPConfig,
     MCPCredentialProfileConfig,
     MCPServerConfig,
     SandboxConfig,
     SandboxProfileConfig,
 )
-from loro.mcp.client import MCPService, _MemoryTokenStorage
-from loro.mcp.extensions import TASKS_EXTENSION_ID
-from loro.mcp.tasks import _sdk_types, create_sdk_tasks_extension
+from loro_agent.mcp.client import MCPService, _MemoryTokenStorage
+from loro_agent.mcp.extensions import TASKS_EXTENSION_ID
+from loro_agent.mcp.tasks import _sdk_types, create_sdk_tasks_extension
 
 mcp = pytest.importorskip("mcp")
 
@@ -117,6 +117,14 @@ def test_official_sdk_oauth_profiles_use_supported_providers() -> None:
         {"MCP_CLIENT_ID": "client", "MCP_CLIENT_SECRET": "secret"},
     )
     assert isinstance(provider, ClientCredentialsOAuthProvider)
+    assert provider._issuer == "https://mcp.example"
+    workload.issuer = "https://auth.example/workload"
+    provider = service._oauth_provider(
+        "https://mcp.example/mcp",
+        workload,
+        {"MCP_CLIENT_ID": "client", "MCP_CLIENT_SECRET": "secret"},
+    )
+    assert provider._issuer == workload.issuer
 
 
 @pytest.mark.asyncio

@@ -2,13 +2,13 @@ import json
 
 import pytest
 
-from loro.audit import AuditLogger
-from loro.config import (
+from loro_agent.audit import AuditLogger
+from loro_agent.config import (
     AuditConfig,
     DataProtectionPatternConfig,
     SafetyConfig,
 )
-from loro.data_protection import DataFinding, DataProtectionEngine
+from loro_agent.data_protection import DataFinding, DataProtectionEngine
 
 
 def test_persistence_blocks_restricted_finding() -> None:

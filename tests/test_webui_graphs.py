@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from loro.webui.graphs import GraphService, confined_path, discover
+from loro_agent.webui.graphs import GraphService, confined_path, discover
 
 GRAPH = textwrap.dedent(
     """
@@ -158,7 +158,7 @@ def test_service_refuses_an_escaping_path(workspace: Path) -> None:
 
 
 def test_a_gate_decision_reaches_the_waiting_run(workspace: Path) -> None:
-    from loro.webui.graphs import GateRequest, GraphRunHandle
+    from loro_agent.webui.graphs import GateRequest, GraphRunHandle
 
     handle = GraphRunHandle("run-1", "release.agraph.yaml")
     handle.gate = GateRequest(request_id="gate-1", prompt="Confirm?", roles=["maintainer"])
@@ -174,7 +174,7 @@ def test_a_gate_decision_reaches_the_waiting_run(workspace: Path) -> None:
 
 def test_events_replay_from_a_cursor(workspace: Path) -> None:
     """A reconnecting browser must not lose events it already missed."""
-    from loro.webui.graphs import GraphRunHandle
+    from loro_agent.webui.graphs import GraphRunHandle
 
     handle = GraphRunHandle("run-2", "release.agraph.yaml")
     handle.publish("run.started", run_id="run-2")
@@ -246,7 +246,7 @@ def test_document_round_trips_through_save(tmp_path: Path) -> None:
 
 
 def test_serialise_emits_both_encodings(tmp_path: Path) -> None:
-    from loro.webui.graphs import serialise
+    from loro_agent.webui.graphs import serialise
 
     document = GraphService(tmp_path).blank()
     assert serialise(document, ".yaml").startswith("ags_version:")
@@ -286,7 +286,7 @@ def test_active_lists_only_runs_still_in_memory(tmp_path: Path) -> None:
     A browser that reloaded mid-run needs the live handle it can still reattach
     to, and a finished record is not one.
     """
-    from loro.webui.graphs import GraphRunHandle, GraphService
+    from loro_agent.webui.graphs import GraphRunHandle, GraphService
 
     service = GraphService(tmp_path)
     running = GraphRunHandle("run_live", "graphs/build.yaml")
@@ -306,7 +306,7 @@ def test_active_lists_only_runs_still_in_memory(tmp_path: Path) -> None:
 
 def test_active_reports_a_run_waiting_on_a_gate(tmp_path: Path) -> None:
     """A reattaching browser has to re-render the approval, or the run hangs."""
-    from loro.webui.graphs import GateRequest, GraphRunHandle, GraphService
+    from loro_agent.webui.graphs import GateRequest, GraphRunHandle, GraphService
 
     service = GraphService(tmp_path)
     handle = GraphRunHandle("run_gate", "graphs/build.yaml")
@@ -320,9 +320,9 @@ def test_graph_tool_approval_is_answered_through_browser_gate(
     workspace: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A graph tool must never fall back to a hidden terminal prompt."""
-    from loro.approvals import ApprovalRequest
+    from loro_agent.approvals import ApprovalRequest
 
-    graph_execute = import_module("loro.agraph.execute")
+    graph_execute = import_module("loro_agent.agraph.execute")
 
     observed: dict[str, object] = {}
 
@@ -375,6 +375,6 @@ def test_graph_tool_approval_is_answered_through_browser_gate(
 
 
 def test_active_is_empty_when_nothing_is_running(tmp_path: Path) -> None:
-    from loro.webui.graphs import GraphService
+    from loro_agent.webui.graphs import GraphService
 
     assert GraphService(tmp_path).active() == []

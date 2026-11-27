@@ -1,9 +1,9 @@
 import httpx
 import pytest
 
-from loro.config import ModelConfig
-from loro.model_tools import ModelToolCall, ModelToolResult
-from loro.models import (
+from loro_agent.config import ModelConfig
+from loro_agent.model_tools import ModelToolCall, ModelToolResult
+from loro_agent.models import (
     AnthropicClient,
     BedrockClient,
     GeminiClient,
@@ -125,7 +125,7 @@ def test_mock_model_client_stream() -> None:
 def test_openai_compatible_complete(monkeypatch: pytest.MonkeyPatch) -> None:
     FakeHttpClient.payload = {"choices": [{"message": {"content": "done"}}]}
     FakeHttpClient.calls = []
-    monkeypatch.setattr("loro.models.httpx.Client", FakeHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeHttpClient)
     client = OpenAICompatibleClient(
         ModelConfig(provider="openai", model="gpt-test", base_url="https://example.com/v1")
     )
@@ -159,7 +159,7 @@ def test_openai_compatible_complete_with_native_tool_call(
         ]
     }
     FakeHttpClient.calls = []
-    monkeypatch.setattr("loro.models.httpx.Client", FakeHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeHttpClient)
     client = OpenAICompatibleClient(
         ModelConfig(provider="openai", model="gpt-test", base_url="https://example.com/v1")
     )
@@ -173,7 +173,7 @@ def test_openai_compatible_complete_with_native_tool_call(
 
 
 def test_openai_compatible_normalizes_http_status(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("loro.models.httpx.Client", FakeErrorHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeErrorHttpClient)
     client = OpenAICompatibleClient(
         ModelConfig(provider="openai", model="gpt-test", base_url="https://example.com/v1")
     )
@@ -183,7 +183,7 @@ def test_openai_compatible_normalizes_http_status(monkeypatch: pytest.MonkeyPatc
 
 def test_openai_compatible_retries_transient_status(monkeypatch: pytest.MonkeyPatch) -> None:
     FakeTransientHttpClient.attempts = 0
-    monkeypatch.setattr("loro.models.httpx.Client", FakeTransientHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeTransientHttpClient)
     client = OpenAICompatibleClient(
         ModelConfig(
             provider="openai",
@@ -215,7 +215,7 @@ def test_model_transport_requires_configured_ca_bundle(monkeypatch: pytest.Monke
 def test_openai_compatible_normalizes_missing_content(monkeypatch: pytest.MonkeyPatch) -> None:
     FakeHttpClient.payload = {"choices": []}
     FakeHttpClient.calls = []
-    monkeypatch.setattr("loro.models.httpx.Client", FakeHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeHttpClient)
     client = OpenAICompatibleClient(
         ModelConfig(provider="openai", model="gpt-test", base_url="https://example.com/v1")
     )
@@ -244,7 +244,7 @@ def test_openai_compatible_rejects_malformed_native_tool_call(
         ]
     }
     FakeHttpClient.calls = []
-    monkeypatch.setattr("loro.models.httpx.Client", FakeHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeHttpClient)
     client = OpenAICompatibleClient(
         ModelConfig(provider="openai", model="gpt-test", base_url="https://example.com/v1")
     )
@@ -256,7 +256,7 @@ def test_openai_compatible_rejects_malformed_native_tool_call(
 def test_anthropic_complete(monkeypatch: pytest.MonkeyPatch) -> None:
     FakeHttpClient.payload = {"content": [{"type": "text", "text": "hello"}]}
     FakeHttpClient.calls = []
-    monkeypatch.setattr("loro.models.httpx.Client", FakeHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeHttpClient)
     client = AnthropicClient(ModelConfig(provider="anthropic", model="claude-test"))
     response = client.complete([ModelMessage(role="user", content="hello")])
     assert response.content == "hello"
@@ -275,7 +275,7 @@ def test_anthropic_complete_with_native_tool_call(monkeypatch: pytest.MonkeyPatc
         ]
     }
     FakeHttpClient.calls = []
-    monkeypatch.setattr("loro.models.httpx.Client", FakeHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeHttpClient)
     client = AnthropicClient(ModelConfig(provider="anthropic", model="claude-test"))
 
     response = client.complete([ModelMessage(role="user", content="hello")])
@@ -289,7 +289,7 @@ def test_anthropic_complete_with_native_tool_call(monkeypatch: pytest.MonkeyPatc
 def test_gemini_complete(monkeypatch: pytest.MonkeyPatch) -> None:
     FakeHttpClient.payload = {"candidates": [{"content": {"parts": [{"text": "gemini"}]}}]}
     FakeHttpClient.calls = []
-    monkeypatch.setattr("loro.models.httpx.Client", FakeHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeHttpClient)
     client = GeminiClient(ModelConfig(provider="gemini", model="gemini-test"))
     response = client.complete([ModelMessage(role="user", content="hello")])
     assert response.content == "gemini"
@@ -306,7 +306,7 @@ def test_gemini_complete_with_native_tool_call(monkeypatch: pytest.MonkeyPatch) 
         ]
     }
     FakeHttpClient.calls = []
-    monkeypatch.setattr("loro.models.httpx.Client", FakeHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeHttpClient)
     client = GeminiClient(ModelConfig(provider="gemini", model="gemini-test"))
 
     response = client.complete([ModelMessage(role="user", content="hello")])
@@ -320,7 +320,7 @@ def test_gemini_complete_with_native_tool_call(monkeypatch: pytest.MonkeyPatch) 
 def test_ollama_complete(monkeypatch: pytest.MonkeyPatch) -> None:
     FakeHttpClient.payload = {"message": {"content": "ollama"}}
     FakeHttpClient.calls = []
-    monkeypatch.setattr("loro.models.httpx.Client", FakeHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeHttpClient)
     client = OllamaClient(ModelConfig(provider="ollama", model="llama3.2"))
     response = client.complete([ModelMessage(role="user", content="hello")])
     assert response.content == "ollama"
@@ -524,7 +524,7 @@ def test_openai_stream_preserves_native_tool_calls_and_transport(monkeypatch) ->
     ]
     monkeypatch.setenv("LORO_PROXY", "http://proxy.example:8080")
     monkeypatch.setenv("LORO_CA", "/tmp/enterprise-ca.pem")
-    monkeypatch.setattr("loro.models.httpx.Client", FakeStreamHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeStreamHttpClient)
     client = OpenAICompatibleClient(
         ModelConfig(
             provider="openai",
@@ -562,7 +562,7 @@ def test_anthropic_stream_preserves_native_tool_call(monkeypatch) -> None:
         '{"type":"input_json_delta","partial_json":"{\\"query\\":\\"launch\\"}"}}',
         "data: [DONE]",
     ]
-    monkeypatch.setattr("loro.models.httpx.Client", FakeStreamHttpClient)
+    monkeypatch.setattr("loro_agent.models.httpx.Client", FakeStreamHttpClient)
     client = AnthropicClient(ModelConfig(provider="anthropic", model="claude-test"))
 
     response = client.stream_complete([ModelMessage(role="user", content="search")])
@@ -659,7 +659,7 @@ def test_redact_model_request_redacts_headers_and_query() -> None:
 
 
 def test_mock_demo_reply_is_labeled_and_never_echoes_the_prompt() -> None:
-    from loro.models import MOCK_DEMO_LABEL
+    from loro_agent.models import MOCK_DEMO_LABEL
 
     client = MockModelClient(ModelConfig())
     preamble = "You are Loro, a CLI agent harness.\n\nMode: run\n\nUser task: Plan my week"
@@ -670,7 +670,7 @@ def test_mock_demo_reply_is_labeled_and_never_echoes_the_prompt() -> None:
 
 
 def test_mock_demo_makes_one_read_only_tool_call_when_the_tool_is_published() -> None:
-    from loro.tool_schemas import ToolSchema
+    from loro_agent.tool_schemas import ToolSchema
 
     client = MockModelClient(ModelConfig(), [ToolSchema("memory.search", "Search memory.")])
     first = client.complete([ModelMessage(role="user", content="User task: Summarize the repo")])

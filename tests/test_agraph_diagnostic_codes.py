@@ -6,8 +6,8 @@ from pathlib import Path
 
 import yaml
 
-from loro.agraph.execute import GraphExecutor
-from loro.config import LoroConfig
+from loro_agent.agraph.execute import GraphExecutor
+from loro_agent.config import LoroConfig
 
 READ_ONLY = """\
 ags_version: "1.0"

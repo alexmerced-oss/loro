@@ -12,18 +12,18 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from loro.aais_bridge import AAISBridge
-from loro.approvals import ApprovalRequest
-from loro.audit import AuditLogger
-from loro.cli import app
-from loro.config import (
+from loro_agent.aais_bridge import AAISBridge
+from loro_agent.approvals import ApprovalRequest
+from loro_agent.audit import AuditLogger
+from loro_agent.cli import app
+from loro_agent.config import (
     AuditConfig,
     LocalMemoryConfig,
     LoroConfig,
     MemoryConfig,
     RuntimeConfig,
 )
-from loro.evidence import (
+from loro_agent.evidence import (
     MANIFEST,
     MANIFEST_DIGEST,
     MEMBERS,
@@ -32,8 +32,8 @@ from loro.evidence import (
     list_runs,
     verify_bundle,
 )
-from loro.runtime import AgentRuntime
-from loro.sessions import SessionConfig
+from loro_agent.runtime import AgentRuntime
+from loro_agent.sessions import SessionConfig
 
 
 def _config(tmp_path: Path) -> LoroConfig:

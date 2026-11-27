@@ -1,7 +1,7 @@
 # Audit Event Inventory
 
 Loro assigns every literal audit event to a governed family in
-`src/loro/audit/inventory.py`. `scripts/check_audit_inventory.py` parses the Python source and
+`src/loro_agent/audit/inventory.py`. `scripts/check_audit_inventory.py` parses the Python source and
 fails CI when a literal event has no registered family. Dynamic events are permitted only when
 their producer is constrained to one of these registered prefixes.
 

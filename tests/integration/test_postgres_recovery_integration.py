@@ -9,10 +9,10 @@ from pathlib import Path
 
 import pytest
 
-from loro.config import SharedMemoryConfig
-from loro.memory.base import SharedMemoryDraft
-from loro.memory.postgres import PostgresSharedMemoryStore
-from loro.recovery import DEFAULT_RTO_SECONDS, create_postgres_backup, restore_postgres_backup
+from loro_agent.config import SharedMemoryConfig
+from loro_agent.memory.base import SharedMemoryDraft
+from loro_agent.memory.postgres import PostgresSharedMemoryStore
+from loro_agent.recovery import DEFAULT_RTO_SECONDS, create_postgres_backup, restore_postgres_backup
 
 pytestmark = pytest.mark.integration
 

@@ -7,7 +7,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-from loro.audit.inventory import AUDIT_EVENT_FAMILIES, audit_event_family
+from loro_agent.audit.inventory import AUDIT_EVENT_FAMILIES, audit_event_family
 
 ROOT = Path(__file__).resolve().parents[1]
 # The release line follows the package version, so a version bump does not need test edits;

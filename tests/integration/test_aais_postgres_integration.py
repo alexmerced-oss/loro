@@ -51,7 +51,7 @@ def dsn() -> Iterator[str]:
 
 
 def _store(dsn: str, stream: str):
-    from loro.aais_postgres import postgres_authority
+    from loro_agent.aais_postgres import postgres_authority
 
     return postgres_authority(dsn, stream=stream)
 
@@ -67,17 +67,17 @@ class TestPostgresBackendConformance(BackendConformance):
         self.dsn = dsn
 
     def make_backend(self):
-        from loro.aais_postgres import PostgresBackend
+        from loro_agent.aais_postgres import PostgresBackend
 
         return PostgresBackend(self.dsn, key=f"conformance-{uuid.uuid4().hex}", lock_timeout=5)
 
     def reopen_backend(self, backend):
-        from loro.aais_postgres import PostgresBackend
+        from loro_agent.aais_postgres import PostgresBackend
 
         return PostgresBackend(self.dsn, key=backend.key, lock_timeout=5)
 
     def subprocess_backend_factory(self, backend):
-        from loro.aais_postgres import PostgresBackend
+        from loro_agent.aais_postgres import PostgresBackend
 
         return PostgresBackend, (self.dsn, backend.key)
 
@@ -107,7 +107,7 @@ def test_request_decide_replay_and_snapshot(dsn: str) -> None:
 
 WORKER = """
 import sys
-from loro.aais_postgres import postgres_authority
+from loro_agent.aais_postgres import postgres_authority
 store = postgres_authority(sys.argv[1], stream=sys.argv[2])
 for _ in range(int(sys.argv[3])):
     store.add_request(
@@ -151,7 +151,7 @@ def test_decision_from_another_process_wakes_the_waiter(dsn: str) -> None:
     )
     request_id = envelope["request"]["id"]
     decider = (
-        "import sys\nfrom loro.aais_postgres import postgres_authority\n"
+        "import sys\nfrom loro_agent.aais_postgres import postgres_authority\n"
         "postgres_authority(sys.argv[1], stream='t.wait').decide(sys.argv[2], "
         "decision='deny', scope='once', actor={'id':'bob','type':'human',"
         "'authenticated_by':'oidc'})\n"
@@ -183,7 +183,7 @@ def test_foreign_host_owner_is_never_treated_as_stopped(dsn: str) -> None:
 
 
 def test_bridge_uses_postgres_when_configured(dsn: str, tmp_path: Path, monkeypatch) -> None:
-    from loro.aais_bridge import AAISBridge
+    from loro_agent.aais_bridge import AAISBridge
 
     loro_dir = tmp_path / ".loro"
     loro_dir.mkdir()
@@ -195,7 +195,7 @@ def test_bridge_uses_postgres_when_configured(dsn: str, tmp_path: Path, monkeypa
     bridge = AAISBridge(tmp_path)
     from aais.backends import FileBackend
 
-    from loro.aais_postgres import PostgresBackend
+    from loro_agent.aais_postgres import PostgresBackend
 
     assert isinstance(bridge.store.backend, PostgresBackend)
     assert not isinstance(bridge.store.backend, FileBackend)
@@ -218,7 +218,7 @@ def test_bridge_uses_postgres_when_configured(dsn: str, tmp_path: Path, monkeypa
     assert not (loro_dir / "aais-approvals.json").exists()
     assert not (tmp_path / "postgres").exists()
     monkeypatch.delenv("LORO_APPROVALS_DSN")
-    from loro.approvals import ApprovalError
+    from loro_agent.approvals import ApprovalError
 
     with pytest.raises(ApprovalError, match="LORO_APPROVALS_DSN"):
         AAISBridge(tmp_path)
@@ -227,8 +227,8 @@ def test_bridge_uses_postgres_when_configured(dsn: str, tmp_path: Path, monkeypa
 def test_quarantine_and_recovery_through_the_bridge(dsn: str, tmp_path: Path, monkeypatch) -> None:
     import psycopg
 
-    from loro.aais_bridge import AAISBridge
-    from loro.approvals import ApprovalError
+    from loro_agent.aais_bridge import AAISBridge
+    from loro_agent.approvals import ApprovalError
 
     stream = f"t.recovery.{uuid.uuid4().hex}"
     store = _store(dsn, stream)

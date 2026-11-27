@@ -1,6 +1,7 @@
 # Loro Roadmap To 1.0
 
-Loro `0.23.0` (released 2026-11-07) is the current release. It enforces Agentic Graph gate
+Loro `0.23.1` (2026-11-27) fixes wheel co-installation and scheduler shutdown.
+See the [0.23.1 release notes](releases/0.23.1.md). Loro 0.23.0 enforces Agentic Graph gate
 timeouts and `on_reject`, records why a gate or permission blocked a node, aligns runtime
 diagnostic codes with AGS 1.0, lets managed configuration outrank `--allow-unknown-executors`, and
 corrects license metadata; see the [0.23.0 release notes](releases/0.23.0.md). The stable-core and
@@ -8,7 +9,7 @@ enterprise GA boundaries below remain unchanged.
 
 ## Purpose
 
-This is the single authoritative roadmap for work remaining after Loro `0.23.0`. It records the
+This is the single authoritative roadmap for work remaining after Loro `0.23.1`. It records the
 experimental Open Agent Profile releases and the path to the first stable `1.0` release. Completed
 milestones belong in release notes; implementation proof belongs in the
 [Enterprise Evidence Register](enterprise-evidence.md).
@@ -19,7 +20,7 @@ may ship between these milestones.
 
 ## Current Baseline
 
-Loro `0.23.0` preserves the 0.10 stable-core baseline; releases 0.18 through 0.23 are summarized
+Loro `0.23.1` preserves the 0.10 stable-core baseline; releases 0.18 through 0.23 are summarized
 in the milestone table below. As of `0.17.0`, Loro includes the
 Level 3 OAP harness delivered provisionally in 0.12 and aligned to the published specification in
 0.17, the interactive workflows introduced in 0.13, the

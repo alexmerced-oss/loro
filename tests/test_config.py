@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from loro.config import (
+from loro_agent.config import (
     CONFIG_SCHEMA_VERSION,
     ConfigSchemaError,
     LoroConfig,
@@ -12,7 +12,7 @@ from loro.config import (
     migrate_config_data,
     write_config_sections,
 )
-from loro.identity import IdentityConfigurationError, resolve_identity
+from loro_agent.identity import IdentityConfigurationError, resolve_identity
 
 
 def test_load_project_config() -> None:

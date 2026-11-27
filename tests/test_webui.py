@@ -10,11 +10,11 @@ import httpx
 import pytest
 from typer.testing import CliRunner
 
-from loro.approvals import ApprovalRequest
-from loro.cli import app
-from loro.webui.conversations import SCHEMA_VERSION, ConversationStore
-from loro.webui.server import create_app
-from loro.webui.services import RunHandle
+from loro_agent.approvals import ApprovalRequest
+from loro_agent.cli import app
+from loro_agent.webui.conversations import SCHEMA_VERSION, ConversationStore
+from loro_agent.webui.server import create_app
+from loro_agent.webui.services import RunHandle
 
 
 async def _csrf(client: httpx.AsyncClient) -> str:
@@ -367,3 +367,22 @@ def test_tool_event_metadata_is_json_serializable(tmp_path: Path) -> None:
         conversation["id"], role="tool", content=json.dumps({"ok": True}), metadata={"step": 1}
     )
     assert message["metadata"] == {"step": 1}
+
+
+@pytest.mark.asyncio
+async def test_scheduler_lifespan_can_restart(tmp_path, monkeypatch):
+    from loro_agent.webmcp_bridge import AlexMercedWebMCPBridge
+
+    shutdowns = []
+
+    async def close(bridge):
+        shutdowns.append(bridge)
+
+    _prepare_project(tmp_path)
+    monkeypatch.setattr(AlexMercedWebMCPBridge, "close", close)
+    web = create_app(project_root=tmp_path)
+    for expected_shutdowns in (1, 2):
+        async with web.router.lifespan_context(web):
+            assert sum(t.name == "loro-web-scheduler" for t in threading.enumerate()) == 1
+        assert not any(t.name == "loro-web-scheduler" for t in threading.enumerate())
+        assert len(shutdowns) == expected_shutdowns

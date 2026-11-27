@@ -12,16 +12,16 @@ from uuid import uuid4
 
 import pytest
 
-from loro.audit import AuditLogger
-from loro.audit.collector import (
+from loro_agent.audit import AuditLogger
+from loro_agent.audit.collector import (
     AuditCollector,
     AuditCollectorAuthError,
     AuditCollectorError,
     create_audit_collector_server,
     token_from_environment,
 )
-from loro.audit.metrics import OperationalMetrics
-from loro.config import AuditConfig
+from loro_agent.audit.metrics import OperationalMetrics
+from loro_agent.config import AuditConfig
 
 
 def test_collector_authentication_deduplication_and_chain(tmp_path: Path) -> None:

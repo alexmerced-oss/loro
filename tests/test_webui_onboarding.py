@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from loro.webui.onboarding import OFFLINE_PROVIDER, OnboardingService
+from loro_agent.webui.onboarding import OFFLINE_PROVIDER, OnboardingService
 
 
 def test_a_fresh_folder_is_not_ready(tmp_path: Path) -> None:
@@ -93,7 +93,7 @@ def test_configure_stores_submitted_key_in_vault_and_only_persists_reference(
 ) -> None:
     stored: dict[str, str] = {}
     monkeypatch.setattr(
-        "loro.credentials.CredentialVault.set",
+        "loro_agent.credentials.CredentialVault.set",
         lambda _self, ref, value: stored.update(ref=ref, value=value),
     )
     secret = "test-provider-secret"

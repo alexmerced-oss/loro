@@ -4,10 +4,10 @@ import tomllib
 import pytest
 from typer.testing import CliRunner
 
-from loro.cli import app
-from loro.config import SkillsConfig
-from loro.skills import SkillRegistry
-from loro.webmcp_bridge import (
+from loro_agent.cli import app
+from loro_agent.config import SkillsConfig
+from loro_agent.skills import SkillRegistry
+from loro_agent.webmcp_bridge import (
     AlexMercedWebMCPBridge,
     WebMCPBridgeError,
     alexmerced_url,

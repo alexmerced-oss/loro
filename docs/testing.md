@@ -13,7 +13,7 @@ python -m compileall src tests
 ## Type Checking
 
 `python -m mypy` runs a lenient baseline configured in `pyproject.toml` (`check_untyped_defs`,
-`no_implicit_optional`, missing third-party stubs ignored) over `src/loro`. Modules that do not
+`no_implicit_optional`, missing third-party stubs ignored) over `src/loro_agent`. Modules that do not
 yet pass are listed in a single `[[tool.mypy.overrides]]` block with `ignore_errors = true`. That
 list is a backlog that can only shrink: `tests/test_type_check_ratchet.py` fails when a listed
 module starts passing (remove it from the list and lower `IGNORE_CEILING`) or when an unlisted
@@ -73,7 +73,7 @@ loro operations release-readiness --strict
 ```
 
 `scripts/check_release_metadata.py` checks that the package version in `pyproject.toml` agrees
-with `loro.__version__`, the Web UI package files, the release contract, the OAP and AGS
+with `loro_agent.__version__`, the Web UI package files, the release contract, the OAP and AGS
 conformance evidence, the README "Current release" line, the newest released notes page in
 `docs/releases/`, and the current row of the 1.0 roadmap milestone table. It also fails when the
 README calls an already shipped version pending. CI runs it as an advisory check on branches and
@@ -242,5 +242,5 @@ and CLI discovery. Tests use a mock provider, isolated sessions, disabled audit 
 isolated SQLite database; they do not contact a remote model.
 
 The frontend suite compiles strict TypeScript and verifies the primary conversation workspace.
-The production build writes hashed assets into `src/loro/webui/static`. Package validation must
+The production build writes hashed assets into `src/loro_agent/webui/static`. Package validation must
 confirm those assets are present in both the wheel and source distribution.

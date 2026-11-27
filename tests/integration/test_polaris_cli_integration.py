@@ -2,8 +2,8 @@ import os
 
 import pytest
 
-from loro.config import PolarisConfig
-from loro.polaris import PolarisClient
+from loro_agent.config import PolarisConfig
+from loro_agent.polaris import PolarisClient
 
 pytestmark = pytest.mark.integration
 

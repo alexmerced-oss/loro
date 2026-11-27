@@ -83,7 +83,7 @@ def test_ignore_list_matches_modules_that_still_fail(tmp_path: Path) -> None:
             str(unrestricted),
             "--cache-dir",
             str(tmp_path / "cache"),
-            "src/loro",
+            "src/loro_agent",
         ],
         cwd=ROOT,
         capture_output=True,
@@ -96,7 +96,9 @@ def test_ignore_list_matches_modules_that_still_fail(tmp_path: Path) -> None:
     )
     failing = {
         re.sub(r"\.__init__$", "", match.group(1).replace("/", "."))
-        for match in re.finditer(r"^src/(loro/[\w/]+)\.py:\d+: error:", completed.stdout, re.M)
+        for match in re.finditer(
+            r"^src/(loro_agent/[\w/]+)\.py:\d+: error:", completed.stdout, re.M
+        )
     }
     listed = set(_ignored_modules())
     now_passing = sorted(listed - failing)

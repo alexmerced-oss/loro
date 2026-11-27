@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from loro.config import (
+from loro_agent.config import (
     AuditConfig,
     ContextConfig,
     LocalMemoryConfig,
@@ -17,16 +17,16 @@ from loro.config import (
     ModelConfig,
     RuntimeConfig,
 )
-from loro.context import (
+from loro_agent.context import (
     SUMMARY_HEADER,
     compact_history,
     history_from_payload,
     render_history,
 )
-from loro.models import ModelMessage, ModelResponse
-from loro.runtime import AgentRuntime
-from loro.sessions import SessionConfig, SessionStore
-from loro.webui.services import _conversation_history
+from loro_agent.models import ModelMessage, ModelResponse
+from loro_agent.runtime import AgentRuntime
+from loro_agent.sessions import SessionConfig, SessionStore
+from loro_agent.webui.services import _conversation_history
 
 
 class RecallClient:
@@ -75,7 +75,7 @@ def _three_turns(runtime: AgentRuntime) -> list[str]:
 
 def test_messages_mode_turn_three_answer_depends_on_turn_one(tmp_path, monkeypatch) -> None:
     client = RecallClient()
-    monkeypatch.setattr("loro.runtime.create_model_client", lambda config, tools=None: client)
+    monkeypatch.setattr("loro_agent.runtime.create_model_client", lambda config, tools=None: client)
     runtime = AgentRuntime(_config(tmp_path))
 
     responses = _three_turns(runtime)
@@ -98,7 +98,7 @@ def test_messages_mode_turn_three_answer_depends_on_turn_one(tmp_path, monkeypat
 
 def test_summary_mode_keeps_single_prompt_behaviour(tmp_path, monkeypatch) -> None:
     client = RecallClient()
-    monkeypatch.setattr("loro.runtime.create_model_client", lambda config, tools=None: client)
+    monkeypatch.setattr("loro_agent.runtime.create_model_client", lambda config, tools=None: client)
     runtime = AgentRuntime(_config(tmp_path, mode="summary"))
 
     first = runtime.run("Remember this: my codename is PELICAN.", mode="run")
@@ -125,7 +125,7 @@ def test_real_mock_provider_sees_all_three_turns(tmp_path) -> None:
 
 def test_history_is_compacted_to_budget_and_audited(tmp_path, monkeypatch) -> None:
     client = RecallClient()
-    monkeypatch.setattr("loro.runtime.create_model_client", lambda config, tools=None: client)
+    monkeypatch.setattr("loro_agent.runtime.create_model_client", lambda config, tools=None: client)
     runtime = AgentRuntime(_config(tmp_path, max_history_tokens=256, keep_recent_turns=1))
     filler = "lorem ipsum dolor " * 40
 
@@ -151,7 +151,7 @@ def test_history_is_compacted_to_budget_and_audited(tmp_path, monkeypatch) -> No
 
 def test_every_history_message_passes_data_protection(tmp_path, monkeypatch) -> None:
     client = RecallClient()
-    monkeypatch.setattr("loro.runtime.create_model_client", lambda config, tools=None: client)
+    monkeypatch.setattr("loro_agent.runtime.create_model_client", lambda config, tools=None: client)
     runtime = AgentRuntime(_config(tmp_path))
     enforced: list[tuple[str, str]] = []
     original = runtime.protection.enforce
@@ -174,7 +174,7 @@ def test_every_history_message_passes_data_protection(tmp_path, monkeypatch) -> 
 
 def test_legacy_session_without_messages_falls_back_to_summary(tmp_path, monkeypatch) -> None:
     client = RecallClient()
-    monkeypatch.setattr("loro.runtime.create_model_client", lambda config, tools=None: client)
+    monkeypatch.setattr("loro_agent.runtime.create_model_client", lambda config, tools=None: client)
     runtime = AgentRuntime(_config(tmp_path))
     first = runtime.run("Remember this: my codename is PELICAN.", mode="run")
     store = SessionStore(runtime.config.sessions)
@@ -296,7 +296,7 @@ async def test_web_ui_conversation_sends_native_turns_through_the_runtime(
 ) -> None:
     import httpx
 
-    from loro.webui.server import create_app
+    from loro_agent.webui.server import create_app
 
     config = tmp_path / ".loro" / "config.local.toml"
     config.parent.mkdir(parents=True)
@@ -350,7 +350,9 @@ def test_empty_reply_keeps_turns_paired(tmp_path, monkeypatch) -> None:
         def complete(self, messages: list[ModelMessage]) -> ModelResponse:
             return ModelResponse(content="")
 
-    monkeypatch.setattr("loro.runtime.create_model_client", lambda config, tools=None: Silent())
+    monkeypatch.setattr(
+        "loro_agent.runtime.create_model_client", lambda config, tools=None: Silent()
+    )
     runtime = AgentRuntime(_config(tmp_path))
     result = runtime.run("Say nothing.", mode="run")
     stored = SessionStore(runtime.config.sessions).get(result.session_id)

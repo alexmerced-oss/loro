@@ -44,57 +44,57 @@ flowchart LR
 
 ## Package Layout
 
-- `loro.cli`: Typer command surface and command-specific orchestration, one module per command
+- `loro_agent.cli`: Typer command surface and command-specific orchestration, one module per command
   family (`core`, `setup`, `memory`, `mcp`, `data`, `audit`, `runs`, ...), assembled in
   `loro/cli/__init__.py`. No module exceeds 1,000 lines; `tests/golden/` snapshots every `--help`
   screen and `--json` output shape so refactors cannot change the user-facing surface.
-- `loro.runtime`: task runtime, memory recall, audit events, and session persistence.
-- `loro.budgets`: model byte/token/cost and tool-call accounting with fail-closed limits.
-- `loro.config`: versioned layered configuration, legacy migration, managed overlays, and writers.
-- `loro.identity`: typed identity resolution, diagnostics, and required-field validation.
-- `loro.approvals`: identity-bound approval requests/records, pluggable stores, expiration, and
+- `loro_agent.runtime`: task runtime, memory recall, audit events, and session persistence.
+- `loro_agent.budgets`: model byte/token/cost and tool-call accounting with fail-closed limits.
+- `loro_agent.config`: versioned layered configuration, legacy migration, managed overlays, and writers.
+- `loro_agent.identity`: typed identity resolution, diagnostics, and required-field validation.
+- `loro_agent.approvals`: identity-bound approval requests/records, pluggable stores, expiration, and
   atomic replay protection.
-- `loro.compatibility`: the warning contract for scheduled incompatible changes.
-- `loro.permissions`: `allow` / `ask` / `deny` policy evaluation.
-- `loro.resources`: canonical resource scopes for paths, commands, Git, memory, Polaris, and providers.
-- `loro.provider_profiles`: built-in AI provider profile registry.
-- `loro.providers`: provider lookup, validation, and local configuration writer.
-- `loro.tools`: local file, shell, and Git tools, with more tools expected behind typed interfaces.
-- `loro.tool_runtime`: explicit typed runtime tool-call parsing and execution.
-- `loro.artifacts`: document, presentation, spreadsheet, brief, and provenance generators.
-- `loro.memory`: local memory, shared-memory draft storage, schema generation, backend adapters, and shared-memory operations.
-- `loro.polaris`: controlled read-only wrapper around the Polaris CLI.
-- `loro.audit`: versioned event envelope, JSONL/HTTP sinks, bounded buffer, and delivery controls.
-- `loro.serialization`: small helpers for JSON-safe CLI output.
-- `loro.sessions`: durable JSON session records.
-- `loro.session_messages`: durable queued, delivered, and acknowledged session messages.
-- `loro.skills`: Agent Skills validation, provenance, lifecycle, and progressive loading.
-- `loro.skill_compat`: digest-pinned Claude/Pi inspection, skill normalization, unsupported-host
+- `loro_agent.compatibility`: the warning contract for scheduled incompatible changes.
+- `loro_agent.permissions`: `allow` / `ask` / `deny` policy evaluation.
+- `loro_agent.resources`: canonical resource scopes for paths, commands, Git, memory, Polaris, and providers.
+- `loro_agent.provider_profiles`: built-in AI provider profile registry.
+- `loro_agent.providers`: provider lookup, validation, and local configuration writer.
+- `loro_agent.tools`: local file, shell, and Git tools, with more tools expected behind typed interfaces.
+- `loro_agent.tool_runtime`: explicit typed runtime tool-call parsing and execution.
+- `loro_agent.artifacts`: document, presentation, spreadsheet, brief, and provenance generators.
+- `loro_agent.memory`: local memory, shared-memory draft storage, schema generation, backend adapters, and shared-memory operations.
+- `loro_agent.polaris`: controlled read-only wrapper around the Polaris CLI.
+- `loro_agent.audit`: versioned event envelope, JSONL/HTTP sinks, bounded buffer, and delivery controls.
+- `loro_agent.serialization`: small helpers for JSON-safe CLI output.
+- `loro_agent.sessions`: durable JSON session records.
+- `loro_agent.session_messages`: durable queued, delivered, and acknowledged session messages.
+- `loro_agent.skills`: Agent Skills validation, provenance, lifecycle, and progressive loading.
+- `loro_agent.skill_compat`: digest-pinned Claude/Pi inspection, skill normalization, unsupported-host
   reporting, and explicit environment-only MCP translation.
-- `loro.agraph`: AGS 1.0 loading, validation, expressions, managed policy, planning, scheduling,
+- `loro_agent.agraph`: AGS 1.0 loading, validation, expressions, managed policy, planning, scheduling,
   criteria, tier routing, durable execution, run records, and graph generation.
-- `loro.credentials`: strict vault references, OS-keyring access, and non-secret metadata indexing.
-- `loro.gateway`: signed Slack, Discord, Telegram, Teams, Signal-bridge, and generic adapters plus
+- `loro_agent.credentials`: strict vault references, OS-keyring access, and non-secret metadata indexing.
+- `loro_agent.gateway`: signed Slack, Discord, Telegram, Teams, Signal-bridge, and generic adapters plus
   identity mapping, durable replay suppression, bounded dispatch, and asynchronous replies.
-- `loro.agent_profiles`: OAP 1.0 Level 3 profile models, safe loading, discovery trust,
+- `loro_agent.agent_profiles`: OAP 1.0 Level 3 profile models, safe loading, discovery trust,
   deterministic digests, effective-policy narrowing, untrusted state rendering, proposals, and
   locked `/state`-only durable writeback.
-- `loro.webui`: optional loopback-first API, append-only SQLite conversation store, bounded run
+- `loro_agent.webui`: optional loopback-first API, append-only SQLite conversation store, bounded run
   manager, trusted approval broker, profile/settings services, and packaged React application.
 
-`loro.mcp` provides a typed registry, lazy official-SDK adapter, stdio and Streamable HTTP
+`loro_agent.mcp` provides a typed registry, lazy official-SDK adapter, stdio and Streamable HTTP
 transports, modern/classic lifecycle normalization, tools/resources/prompts, CLI diagnostics,
-and runtime adapters. `loro.mcp.security` enforces managed host, TLS, DNS, redirect, stdio-command,
+and runtime adapters. `loro_agent.mcp.security` enforces managed host, TLS, DNS, redirect, stdio-command,
 environment, credential-profile, pagination, and output policy before untrusted results cross the
 adapter boundary. Streamable HTTP always uses a Loro-owned SDK HTTP client so authentication and
 redirect behavior cannot inherit permissive SDK defaults. OAuth profiles support bearer tokens,
 client credentials, and authorization code discovery with CIMD; secret material is sourced only
-from named environment variables. `loro.mcp.extensions` keeps unknown extensions inert and maps
-approved identifiers to trusted adapters. `loro.mcp.tasks` persists opaque handles separately
+from named environment variables. `loro_agent.mcp.extensions` keeps unknown extensions inert and maps
+approved identifiers to trusted adapters. `loro_agent.mcp.tasks` persists opaque handles separately
 from credentials and implements modern create/get/update/cancel routing. Bounded subscriptions
 share the client facade but are never left open without time and event ceilings. MCP enters
 through the existing permission, approval, normalized-resource, session, and audit boundaries.
-`loro.mcp.server` exposes a hard-coded ceiling of explicitly configured read-only Loro tools,
+`loro_agent.mcp.server` exposes a hard-coded ceiling of explicitly configured read-only Loro tools,
 resources, and prompts. Server mode, Skills, and client calls share the same policy and audit
 boundaries. See [Model Context Protocol](docs/mcp.md), the
 [MCP Support Matrix](docs/mcp-support-matrix.md), and [Agent Skills](docs/skills.md).
@@ -241,7 +241,7 @@ and independent anchoring remain outside the single-node reference collector.
 
 ## AI Providers
 
-Provider profiles are stored in `loro.providers`. Profiles capture:
+Provider profiles are stored in `loro_agent.providers`. Profiles capture:
 
 - Provider name and display name.
 - Default primary model.
@@ -253,7 +253,7 @@ Provider profiles are stored in `loro.providers`. Profiles capture:
 
 Current profiles cover OpenAI, Anthropic, Gemini, Mistral, Groq, Cerebras, Together AI, Fireworks AI, DeepSeek, xAI, Perplexity, OpenRouter, Nous Portal, OpenCode Zen, OpenCode Go, Azure OpenAI, AWS Bedrock, Ollama, LM Studio, vLLM, and generic OpenAI-compatible endpoints.
 
-`loro configure` writes `.loro/config.local.toml`, keeping user-specific provider choices and endpoint details out of source control. `loro providers check` validates required environment variables. `loro providers request` prints a redacted request payload without performing network I/O. `loro.models` contains the request-building adapter layer for mock, OpenAI-compatible, Anthropic, Gemini, Ollama, and optional AWS Bedrock protocols. `loro.model_tools` normalizes native OpenAI-compatible `tool_calls`, Anthropic `tool_use`, Gemini `functionCall`, and Bedrock `toolUse` response payloads into the runtime's provider-neutral tool-call shape. Textual `@tool` directives remain supported for deterministic tests and providers without native tool calling.
+`loro configure` writes `.loro/config.local.toml`, keeping user-specific provider choices and endpoint details out of source control. `loro providers check` validates required environment variables. `loro providers request` prints a redacted request payload without performing network I/O. `loro_agent.models` contains the request-building adapter layer for mock, OpenAI-compatible, Anthropic, Gemini, Ollama, and optional AWS Bedrock protocols. `loro_agent.model_tools` normalizes native OpenAI-compatible `tool_calls`, Anthropic `tool_use`, Gemini `functionCall`, and Bedrock `toolUse` response payloads into the runtime's provider-neutral tool-call shape. Textual `@tool` directives remain supported for deterministic tests and providers without native tool calling.
 
 ## Memory
 

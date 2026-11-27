@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from loro.config import SkillsConfig
-from loro.skills import SkillError, SkillRegistry
+from loro_agent.config import SkillsConfig
+from loro_agent.skills import SkillError, SkillRegistry
 
 
 def write_skill(root: Path, name: str, *, description: str = "Review Python code safely.") -> Path:
@@ -135,13 +135,13 @@ def test_skill_install_removes_copy_if_digest_changes_during_copy(tmp_path, monk
     source = write_skill(source_root, "python-review")
     destination = tmp_path / "installed"
     expected = SkillRegistry(skill_config(tmp_path, source_root)).get("python-review").digest
-    from loro.skills import _package_digest
+    from loro_agent.skills import _package_digest
 
     def changed_digest(package: Path) -> str:
         digest = _package_digest(package)
         return "sha256:changed" if package.parent == destination else digest
 
-    monkeypatch.setattr("loro.skills._package_digest", changed_digest)
+    monkeypatch.setattr("loro_agent.skills._package_digest", changed_digest)
     with pytest.raises(SkillError, match="changed during package copy"):
         SkillRegistry(skill_config(tmp_path, destination)).install(source, expected_digest=expected)
     assert not (destination / "python-review").exists()

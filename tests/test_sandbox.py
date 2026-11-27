@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from loro.config import SandboxConfig, SandboxProfileConfig
-from loro.sandbox import SandboxError, SandboxRunner
+from loro_agent.config import SandboxConfig, SandboxProfileConfig
+from loro_agent.sandbox import SandboxError, SandboxRunner
 
 
 def sandbox_config(**overrides: object) -> SandboxConfig:
@@ -109,7 +109,7 @@ def test_diagnostics_distinguish_advisory_and_os_enforcement() -> None:
 
 
 def test_minimal_bubblewrap_profile_binds_only_declared_roots() -> None:
-    from loro.sandbox import _bubblewrap_isolation
+    from loro_agent.sandbox import _bubblewrap_isolation
 
     profile = SandboxProfileConfig(backend="bubblewrap", readonly_roots=["/usr", "/etc"])
 
@@ -131,7 +131,7 @@ def test_minimal_bubblewrap_profile_binds_only_declared_roots() -> None:
 
 
 def test_host_readonly_profile_masks_sensitive_paths(tmp_path, monkeypatch) -> None:
-    from loro.sandbox import _bubblewrap_isolation, _masked_paths
+    from loro_agent.sandbox import _bubblewrap_isolation, _masked_paths
 
     secret = tmp_path / ".ssh"
     secret.mkdir()
@@ -149,7 +149,7 @@ def test_host_readonly_profile_masks_sensitive_paths(tmp_path, monkeypatch) -> N
 
 
 def test_minimal_profile_has_nothing_to_mask() -> None:
-    from loro.sandbox import _masked_paths
+    from loro_agent.sandbox import _masked_paths
 
     assert _masked_paths(SandboxProfileConfig(backend="bubblewrap")) == []
 

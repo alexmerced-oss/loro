@@ -12,11 +12,11 @@ from typing import Any
 import pytest
 import yaml
 
-from loro.agraph.execute import GateTimeoutError, GraphExecutionError, GraphExecutor
-from loro.agraph.policy import evaluate_policy
-from loro.agraph.record import validate_run_record
-from loro.agraph.validate import validate_graph
-from loro.config import LoroConfig
+from loro_agent.agraph.execute import GateTimeoutError, GraphExecutionError, GraphExecutor
+from loro_agent.agraph.policy import evaluate_policy
+from loro_agent.agraph.record import validate_run_record
+from loro_agent.agraph.validate import validate_graph
+from loro_agent.config import LoroConfig
 
 # The gate from the Appendix B walkthrough ("One approval gate").
 WALKTHROUGH_GATE = """\
@@ -165,7 +165,7 @@ def test_role_blocked_gate_with_no_roles_says_none(tmp_path: Path) -> None:
 def test_gate_timeout_fields_are_no_longer_reported_as_unenforced(tmp_path: Path) -> None:
     path = tmp_path / "gate-only.agraph.yaml"
     path.write_text(WALKTHROUGH_GATE, encoding="utf-8")
-    from loro.agraph.document import load_graph
+    from loro_agent.agraph.document import load_graph
 
     report = validate_graph(load_graph(path))
     assert not [item for item in report.findings if item.code == "AG901"]
@@ -280,7 +280,7 @@ def test_approve_on_timeout_is_refused_unless_policy_allows_it(tmp_path: Path) -
 def test_escalate_on_timeout_fails_closed_and_is_reported(tmp_path: Path) -> None:
     config = _config(tmp_path)
     path = _gate_graph(tmp_path, {"timeout_seconds": 60, "on_timeout": "escalate"})
-    from loro.agraph.document import load_graph
+    from loro_agent.agraph.document import load_graph
 
     findings = validate_graph(load_graph(path)).findings
     assert [item.pointer for item in findings if item.code == "AG901"] == [

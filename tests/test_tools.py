@@ -3,11 +3,11 @@ from subprocess import CompletedProcess
 
 import pytest
 
-from loro.config import PermissionRuleConfig, PermissionsConfig, PolarisConfig
-from loro.permissions import PermissionEngine, PermissionRequest
-from loro.polaris import PolarisClient
-from loro.tools.files import FileTools
-from loro.tools.shell import ShellTools
+from loro_agent.config import PermissionRuleConfig, PermissionsConfig, PolarisConfig
+from loro_agent.permissions import PermissionEngine, PermissionRequest
+from loro_agent.polaris import PolarisClient
+from loro_agent.tools.files import FileTools
+from loro_agent.tools.shell import ShellTools
 
 
 def test_permission_requires_approval_for_ask() -> None:
@@ -93,7 +93,7 @@ def test_polaris_typed_methods_build_readonly_commands(monkeypatch) -> None:
         calls.append(command)
         return CompletedProcess(command, 0, stdout="ok\n", stderr="")
 
-    monkeypatch.setattr("loro.polaris.run", fake_run)
+    monkeypatch.setattr("loro_agent.polaris.run", fake_run)
     client = PolarisClient(PolarisConfig(cli_path="polaris"))
 
     assert client.list_catalogs().command == ["polaris", "catalogs", "list"]

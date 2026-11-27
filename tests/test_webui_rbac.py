@@ -8,8 +8,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-from loro.config import OIDCConfig
-from loro.webui.server import create_app
+from loro_agent.config import OIDCConfig
+from loro_agent.webui.server import create_app
 
 
 def _project(tmp_path: Path, extra: str = "") -> Path:

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from loro.config import (
+from loro_agent.config import (
     AuditConfig,
     LocalMemoryConfig,
     LoroConfig,
@@ -12,11 +12,11 @@ from loro.config import (
     SessionConfig,
     SkillsConfig,
 )
-from loro.models import ModelResponse
-from loro.runtime import AgentRuntime
-from loro.session_messages import SessionMailbox
-from loro.sessions import SessionRecord, SessionStore
-from loro.tool_runtime import ToolCall, ToolRegistry
+from loro_agent.models import ModelResponse
+from loro_agent.runtime import AgentRuntime
+from loro_agent.session_messages import SessionMailbox
+from loro_agent.sessions import SessionRecord, SessionStore
+from loro_agent.tool_runtime import ToolCall, ToolRegistry
 
 
 def session_config(tmp_path: Path) -> SessionConfig:
@@ -82,7 +82,9 @@ def test_runtime_resume_delivers_message_once_as_untrusted_context(tmp_path, mon
             return ModelResponse(content="I treated the relay as context only.")
 
     client = CapturingClient()
-    monkeypatch.setattr("loro.runtime.create_model_client", lambda _config, tools=None: client)
+    monkeypatch.setattr(
+        "loro_agent.runtime.create_model_client", lambda _config, tools=None: client
+    )
     config = LoroConfig(
         sessions=sessions,
         memory=MemoryConfig(local=LocalMemoryConfig(enabled=False)),

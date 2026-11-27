@@ -10,10 +10,10 @@ from types import SimpleNamespace
 import pytest
 from typer.testing import CliRunner
 
-from loro.cli import app
-from loro.config import CommandHookConfig, LoroConfig, PermissionsConfig, PluginsConfig
-from loro.plugins import HookDecision, LoroPlugin, PluginManager, PluginTool, discover
-from loro.tool_runtime import ToolCall, ToolRegistry
+from loro_agent.cli import app
+from loro_agent.config import CommandHookConfig, LoroConfig, PermissionsConfig, PluginsConfig
+from loro_agent.plugins import HookDecision, LoroPlugin, PluginManager, PluginTool, discover
+from loro_agent.tool_runtime import ToolCall, ToolRegistry
 
 
 def _plugin(name: str = "acme", **extra) -> LoroPlugin:
@@ -57,7 +57,7 @@ def test_discovery_imports_only_enabled_plugins(monkeypatch) -> None:
         FakeEntry("broken", lambda: (_ for _ in ()).throw(RuntimeError("boom")), loads),
         FakeEntry("liar", lambda: _plugin("not-liar"), loads),
     ]
-    monkeypatch.setattr("loro.plugins._entry_points", lambda: entries)
+    monkeypatch.setattr("loro_agent.plugins._entry_points", lambda: entries)
     found = {
         item.name: item
         for item in discover(PluginsConfig(enabled=["acme", "broken", "liar", "missing"]))
@@ -84,8 +84,8 @@ def _events(tmp_path: Path) -> list[dict]:
 
 def _manager(tmp_path: Path, plugin: LoroPlugin, **config) -> PluginManager:
     audit_log = tmp_path / "audit.jsonl"
-    from loro.audit import AuditLogger
-    from loro.config import AuditConfig, SandboxConfig
+    from loro_agent.audit import AuditLogger
+    from loro_agent.config import AuditConfig, SandboxConfig
 
     logger = AuditLogger(AuditConfig(path=str(audit_log), buffer_path=str(tmp_path / "b")))
     return PluginManager(
@@ -172,7 +172,7 @@ def test_command_hooks_receive_the_event_and_block_with_exit_2(tmp_path: Path) -
             )
         ]
     )
-    from loro.config import SandboxConfig
+    from loro_agent.config import SandboxConfig
 
     manager = PluginManager(config, SandboxConfig(), plugins=[])
     registry = _registry(tmp_path, manager, edit="allow")
@@ -186,10 +186,10 @@ def test_command_hooks_receive_the_event_and_block_with_exit_2(tmp_path: Path) -
 
 
 def test_catalog_and_cli_list_enabled_plugins(tmp_path: Path, monkeypatch) -> None:
-    from loro.tool_schemas import _plugin_schemas, tool_catalog
+    from loro_agent.tool_schemas import _plugin_schemas, tool_catalog
 
     entries = [FakeEntry("acme", lambda: _plugin(), [])]
-    monkeypatch.setattr("loro.plugins._entry_points", lambda: entries)
+    monkeypatch.setattr("loro_agent.plugins._entry_points", lambda: entries)
     _plugin_schemas.cache_clear()
     enabled = LoroConfig(plugins=PluginsConfig(enabled=["acme"]))
     assert "plugin.acme.ticket" in {schema.name for schema in tool_catalog(enabled)}
@@ -213,7 +213,7 @@ def test_distributions_inside_the_working_directory_are_refused(tmp_path, monkey
     monkeypatch.chdir(tmp_path)
     planted = FakeEntry("acme", lambda: _plugin(), [])
     planted.dist.locate_file = lambda _path: str(tmp_path / "vendor")
-    monkeypatch.setattr("loro.plugins._entry_points", lambda: [planted])
+    monkeypatch.setattr("loro_agent.plugins._entry_points", lambda: [planted])
     [found] = discover(PluginsConfig(enabled=["acme"]))
     assert found.loaded is None
     assert "inside the working directory" in (found.error or "")

@@ -4,14 +4,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from loro.config import MCPConfig, MCPExtensionConfig, MCPServerConfig
-from loro.mcp.client import (
+from loro_agent.config import MCPConfig, MCPExtensionConfig, MCPServerConfig
+from loro_agent.mcp.client import (
     MCPExtensionError,
     MCPProtocolError,
     _enforce_protocol_policy,
     _require_remote_extension,
 )
-from loro.mcp.extensions import TASKS_EXTENSION_ID, MCPExtensionRegistry
+from loro_agent.mcp.extensions import TASKS_EXTENSION_ID, MCPExtensionRegistry
 
 
 def test_negotiated_version_downgrade_and_unknown_revision_fail_closed() -> None:

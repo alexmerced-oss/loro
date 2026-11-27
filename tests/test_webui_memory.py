@@ -13,9 +13,9 @@ from typing import Any
 
 import pytest
 
-from loro.config import load_config
-from loro.memory.proposals import MemoryProposal, MemoryProposalStore
-from loro.webui.memory import MemoryService
+from loro_agent.config import load_config
+from loro_agent.memory.proposals import MemoryProposal, MemoryProposalStore
+from loro_agent.webui.memory import MemoryService
 
 
 @pytest.fixture
@@ -116,7 +116,7 @@ def test_memories_are_bounded_and_say_when_they_were_cut(service: MemoryService)
 
 
 def test_an_absurd_limit_is_clamped(service: MemoryService) -> None:
-    from loro.webui.memory import MAX_MEMORIES
+    from loro_agent.webui.memory import MAX_MEMORIES
 
     store = service._local_store(service._config())
     store.remember("one")

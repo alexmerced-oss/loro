@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 export default defineConfig({
   plugins: [react()],
   build: {
-    outDir: resolve(import.meta.dirname, "../src/loro/webui/static"),
+    outDir: resolve(import.meta.dirname, "../src/loro_agent/webui/static"),
     emptyOutDir: true,
   },
   server: {

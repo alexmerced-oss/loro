@@ -1,6 +1,6 @@
 import pytest
 
-from loro.model_tools import (
+from loro_agent.model_tools import (
     ModelToolCallParseError,
     parse_bedrock_tool_calls,
     parse_provider_tool_calls,

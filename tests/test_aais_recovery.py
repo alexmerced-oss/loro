@@ -16,8 +16,8 @@ from pathlib import Path
 import pytest
 from aais import ConflictError
 
-from loro.aais_bridge import AAISBridge
-from loro.approvals import ApprovalError, ApprovalRequest
+from loro_agent.aais_bridge import AAISBridge
+from loro_agent.approvals import ApprovalError, ApprovalRequest
 
 
 def make_request() -> ApprovalRequest:
@@ -80,10 +80,10 @@ def test_external_decision_wakes_owner_and_rejects_changed_digest(tmp_path: Path
 WORKER = """
 import sys, threading
 from pathlib import Path
-from loro.aais_bridge import AAISBridge
-from loro.approvals import ApprovalRequest
+from loro_agent.aais_bridge import AAISBridge
+from loro_agent.approvals import ApprovalRequest
 
-import loro.aais_bridge as aais_bridge
+import loro_agent.aais_bridge as aais_bridge
 
 root, mode, count = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
 if len(sys.argv) > 4:
@@ -309,7 +309,7 @@ def test_resolved_entries_are_bounded_by_retention(tmp_path: Path) -> None:
 def test_recovery_cli_reports_holds_and_acknowledges(tmp_path: Path, monkeypatch) -> None:
     from typer.testing import CliRunner
 
-    from loro.cli import app
+    from loro_agent.cli import app
 
     monkeypatch.chdir(tmp_path)
     runner = CliRunner()
@@ -336,8 +336,8 @@ def test_postgres_authority_never_falls_back_to_a_local_file(tmp_path, monkeypat
     pytest.importorskip("psycopg")
     from aais.backends import ApprovalStateBackend, FileBackend
 
-    from loro.aais_postgres import PostgresBackend
-    from loro.approvals import ApprovalError
+    from loro_agent.aais_postgres import PostgresBackend
+    from loro_agent.approvals import ApprovalError
 
     loro_dir = tmp_path / ".loro"
     loro_dir.mkdir()

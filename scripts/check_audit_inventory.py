@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from loro.audit.inventory import audit_event_family
+from loro_agent.audit.inventory import audit_event_family
 
 ROOT = Path(__file__).resolve().parents[1]
 EVENT_PATTERN = re.compile(r"^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+$")
@@ -32,7 +32,7 @@ def literal_audit_events(source_root: Path) -> dict[str, list[str]]:
 
 
 def main() -> int:
-    events = literal_audit_events(ROOT / "src" / "loro")
+    events = literal_audit_events(ROOT / "src" / "loro_agent")
     unknown = {
         event: locations for event, locations in events.items() if audit_event_family(event) is None
     }

@@ -8,10 +8,10 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from loro.agraph.execute import GraphExecutionError, GraphExecutor
-from loro.agraph.policy import evaluate_policy, executor_extensions
-from loro.cli import app
-from loro.config import AGraphConfig, LoroConfig
+from loro_agent.agraph.execute import GraphExecutionError, GraphExecutor
+from loro_agent.agraph.policy import evaluate_policy, executor_extensions
+from loro_agent.cli import app
+from loro_agent.config import AGraphConfig, LoroConfig
 
 GRAPH = """\
 ags_version: "1.0"

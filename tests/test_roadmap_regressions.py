@@ -15,11 +15,11 @@ from pathlib import Path
 
 import pytest
 
-from loro.artifacts.spreadsheets import create_spreadsheet_artifact
-from loro.audit import AuditLogger
-from loro.audit.query import AuditQuery, audit_report, query_audit_events
-from loro.audit.sinks import AuditBuffer, JsonlAuditSink, verify_jsonl_audit
-from loro.config import (
+from loro_agent.artifacts.spreadsheets import create_spreadsheet_artifact
+from loro_agent.audit import AuditLogger
+from loro_agent.audit.query import AuditQuery, audit_report, query_audit_events
+from loro_agent.audit.sinks import AuditBuffer, JsonlAuditSink, verify_jsonl_audit
+from loro_agent.config import (
     AuditConfig,
     LoroConfig,
     MCPConfig,
@@ -29,21 +29,21 @@ from loro.config import (
     SessionConfig,
     SharedMemoryConfig,
 )
-from loro.config_check import check_config
-from loro.credentials import CredentialError, CredentialVault
-from loro.data_protection import RegexContentScanner
-from loro.mcp.server import LoroMCPServerCatalog, MCPServerModeError
-from loro.mcp.tasks import MCPTaskError, MCPTaskHandle, MCPTaskStore
-from loro.memory.base import SharedMemoryDraft, like_term
-from loro.memory.drafts import SharedMemoryDraftStore
-from loro.memory.postgres import PostgresSharedMemoryStore
-from loro.polaris import normalize_readonly_args
-from loro.resources import polaris_resource
-from loro.session_messages import SessionMailbox
-from loro.sessions import SessionRecord
-from loro.tool_runtime import ToolRegistry, parse_tool_calls
-from loro.tool_schemas import provider_tool_payload, tool_catalog
-from loro.tools.files import FileTools
+from loro_agent.config_check import check_config
+from loro_agent.credentials import CredentialError, CredentialVault
+from loro_agent.data_protection import RegexContentScanner
+from loro_agent.mcp.server import LoroMCPServerCatalog, MCPServerModeError
+from loro_agent.mcp.tasks import MCPTaskError, MCPTaskHandle, MCPTaskStore
+from loro_agent.memory.base import SharedMemoryDraft, like_term
+from loro_agent.memory.drafts import SharedMemoryDraftStore
+from loro_agent.memory.postgres import PostgresSharedMemoryStore
+from loro_agent.polaris import normalize_readonly_args
+from loro_agent.resources import polaris_resource
+from loro_agent.session_messages import SessionMailbox
+from loro_agent.sessions import SessionRecord
+from loro_agent.tool_runtime import ToolRegistry, parse_tool_calls
+from loro_agent.tool_schemas import provider_tool_payload, tool_catalog
+from loro_agent.tools.files import FileTools
 
 # --------------------------------------------------------------- B1 runtime loop
 
@@ -77,8 +77,8 @@ def test_parse_tool_calls_never_raises_untyped_errors_on_random_input() -> None:
 
 
 def test_runtime_recovers_from_a_malformed_model_directive(tmp_path, monkeypatch) -> None:
-    from loro.models import ModelResponse
-    from loro.runtime import AgentRuntime
+    from loro_agent.models import ModelResponse
+    from loro_agent.runtime import AgentRuntime
 
     class MalformedThenDoneClient:
         def __init__(self) -> None:
@@ -94,7 +94,7 @@ def test_runtime_recovers_from_a_malformed_model_directive(tmp_path, monkeypatch
             yield self.complete(messages).content
 
     client = MalformedThenDoneClient()
-    monkeypatch.setattr("loro.runtime.create_model_client", lambda config, tools=None: client)
+    monkeypatch.setattr("loro_agent.runtime.create_model_client", lambda config, tools=None: client)
     config = LoroConfig.model_validate(
         {
             "audit": {"path": str(tmp_path / "audit.jsonl")},
@@ -346,7 +346,7 @@ def test_legacy_audit_file_with_blank_lines_verifies_clean(tmp_path) -> None:
 
 
 def _gateway_endpoint(platform: str):
-    from loro.config import GatewayEndpointConfig, GatewayIdentityConfig
+    from loro_agent.config import GatewayEndpointConfig, GatewayIdentityConfig
 
     return GatewayEndpointConfig(
         platform=platform,
@@ -357,7 +357,7 @@ def _gateway_endpoint(platform: str):
 
 
 def test_non_ascii_signature_header_is_rejected_not_crashed() -> None:
-    from loro.gateway.adapters import GatewayAdapterError, parse_inbound
+    from loro_agent.gateway.adapters import GatewayAdapterError, parse_inbound
 
     with pytest.raises(GatewayAdapterError):
         parse_inbound(
@@ -371,7 +371,7 @@ def test_non_ascii_signature_header_is_rejected_not_crashed() -> None:
 
 
 def test_deeply_nested_body_is_rejected_before_signature_parsing() -> None:
-    from loro.gateway.adapters import GatewayAdapterError, parse_inbound
+    from loro_agent.gateway.adapters import GatewayAdapterError, parse_inbound
 
     body = ("[" * 200_000 + "]" * 200_000).encode()
     with pytest.raises(GatewayAdapterError):
@@ -389,7 +389,7 @@ def test_bridge_envelope_requires_a_fresh_signed_timestamp() -> None:
     import hashlib
     import hmac
 
-    from loro.gateway.adapters import GatewayAdapterError, parse_inbound
+    from loro_agent.gateway.adapters import GatewayAdapterError, parse_inbound
 
     def signed(payload: dict) -> tuple[bytes, dict[str, str]]:
         body = json.dumps(payload).encode()
@@ -422,7 +422,7 @@ def test_bridge_envelope_requires_a_fresh_signed_timestamp() -> None:
 
 
 def test_gateway_route_matching_ignores_the_query_string(tmp_path) -> None:
-    from loro.gateway.service import GatewayDispatcher
+    from loro_agent.gateway.service import GatewayDispatcher
 
     config = LoroConfig.model_validate(
         {
@@ -445,8 +445,8 @@ def test_gateway_route_matching_ignores_the_query_string(tmp_path) -> None:
 
 
 def test_gateway_run_inherits_managed_required_identity_fields(tmp_path) -> None:
-    from loro.gateway.adapters import ChannelMessage
-    from loro.gateway.service import GatewayDispatcher
+    from loro_agent.gateway.adapters import ChannelMessage
+    from loro_agent.gateway.service import GatewayDispatcher
 
     config = LoroConfig.model_validate(
         {
@@ -570,12 +570,12 @@ def test_snake_case_input_requests_can_be_answered(tmp_path) -> None:
 
 
 def test_expression_self_and_loop_namespaces_are_bound_at_runtime() -> None:
-    from loro.agraph.state import bind_self
+    from loro_agent.agraph.state import bind_self
 
     scope: dict[str, object] = {"nodes": {}}
     bind_self(scope, node_id="apply_fix", attempt=2, inputs={"a": 1}, outputs={}, status="running")
 
-    from loro.agraph.expressions import evaluate
+    from loro_agent.agraph.expressions import evaluate
 
     assert evaluate("self.id", scope) == "apply_fix"
     assert evaluate("self.attempt", scope) == 2
@@ -583,7 +583,7 @@ def test_expression_self_and_loop_namespaces_are_bound_at_runtime() -> None:
 
 
 def test_expression_spec_conformance() -> None:
-    from loro.agraph.expressions import ExpressionError, evaluate, interpolate
+    from loro_agent.agraph.expressions import ExpressionError, evaluate, interpolate
 
     scope = {
         "params": {"zero": 0, "left": [1], "right": [2]},
@@ -606,7 +606,7 @@ def test_expression_spec_conformance() -> None:
 
 
 def test_policy_evaluation_reports_invalid_documents_instead_of_crashing() -> None:
-    from loro.agraph.policy import evaluate_policy
+    from loro_agent.agraph.policy import evaluate_policy
 
     config = LoroConfig().agraph
     findings = evaluate_policy(
@@ -619,7 +619,7 @@ def test_policy_evaluation_reports_invalid_documents_instead_of_crashing() -> No
 
 
 def test_unsupported_ags_fields_are_reported_at_load() -> None:
-    from loro.agraph.support import unsupported_feature_findings
+    from loro_agent.agraph.support import unsupported_feature_findings
 
     findings = unsupported_feature_findings(
         {
@@ -645,8 +645,8 @@ def test_unsupported_ags_fields_are_reported_at_load() -> None:
 def test_resuming_a_dry_run_plan_is_refused(tmp_path, monkeypatch) -> None:
     import yaml
 
-    from loro.agraph.execute import GraphExecutionError, GraphExecutor
-    from loro.agraph.generate import generate_graph
+    from loro_agent.agraph.execute import GraphExecutionError, GraphExecutor
+    from loro_agent.agraph.generate import generate_graph
 
     config = LoroConfig.model_validate(
         {
@@ -702,7 +702,7 @@ def test_loader_variables_cannot_be_forwarded_to_children(name: str) -> None:
 def test_mcp_request_policy_hook_rejects_a_redirect_off_the_allowlist() -> None:
     import asyncio
 
-    from loro.mcp.security import MCPTransportPolicyError, request_policy_hook
+    from loro_agent.mcp.security import MCPTransportPolicyError, request_policy_hook
 
     policy = MCPConfig(allowed_hosts=["mcp.example.com"])
     hook = request_policy_hook(policy, resolver=lambda *_args, **_kwargs: [])
@@ -781,7 +781,7 @@ def test_config_check_flags_risky_but_valid_configuration() -> None:
 
 
 def test_mcp_dotted_tool_names_route_to_the_remote_tool() -> None:
-    from loro.tool_runtime import _normalize_mcp_tool_call
+    from loro_agent.tool_runtime import _normalize_mcp_tool_call
 
     call = parse_tool_calls('@tool mcp.filesystem.read_file {"path": "README.md"}')[0]
 
@@ -802,8 +802,8 @@ def test_spec_example_graphs_execute_not_just_validate(tmp_path) -> None:
 
     from dataclasses import dataclass
 
-    from loro.agraph.execute import GraphExecutionError, GraphExecutor
-    from loro.agraph.record import validate_run_record
+    from loro_agent.agraph.execute import GraphExecutionError, GraphExecutor
+    from loro_agent.agraph.record import validate_run_record
 
     examples = sorted(
         (Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "agraph" / "examples").glob(

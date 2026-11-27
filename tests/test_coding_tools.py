@@ -9,12 +9,12 @@ from pathlib import Path
 import httpx
 import pytest
 
-from loro.config import LoroConfig, PermissionsConfig, WebFetchConfig
-from loro.tool_runtime import ToolCall, ToolRegistry
-from loro.tool_schemas import tool_catalog
-from loro.tools.patching import PatchError, apply_patch, parse_unified_diff
-from loro.tools.test_runner import build_command, detect_runner, summarize, tail
-from loro.tools.web_fetch import WebFetcher, WebFetchError, domain_allowed, public_address
+from loro_agent.config import LoroConfig, PermissionsConfig, WebFetchConfig
+from loro_agent.tool_runtime import ToolCall, ToolRegistry
+from loro_agent.tool_schemas import tool_catalog
+from loro_agent.tools.patching import PatchError, apply_patch, parse_unified_diff
+from loro_agent.tools.test_runner import build_command, detect_runner, summarize, tail
+from loro_agent.tools.web_fetch import WebFetcher, WebFetchError, domain_allowed, public_address
 
 MODIFY = """--- a/app.py
 +++ b/app.py

@@ -7,7 +7,7 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from loro.agent_profiles import (
+from loro_agent.agent_profiles import (
     AgentProfileRegistry,
     AgentStateDelta,
     ConflictError,
@@ -18,16 +18,16 @@ from loro.agent_profiles import (
     load_path,
     narrow_decision,
 )
-from loro.agent_profiles.digest import canonical_json, spec_digest
-from loro.agent_profiles.proposals import ProfileProposalStore
-from loro.agent_profiles.render import render_state
-from loro.agraph.execute import GraphExecutor
-from loro.cli import app
-from loro.config import AgentProfilesConfig, LoroConfig, MCPServerConfig, ModelTierConfig
-from loro.data_protection import DataProtectionEngine
-from loro.runtime import AgentRuntime
-from loro.sessions import SessionStore
-from loro.tool_runtime import ToolCall, ToolRegistry
+from loro_agent.agent_profiles.digest import canonical_json, spec_digest
+from loro_agent.agent_profiles.proposals import ProfileProposalStore
+from loro_agent.agent_profiles.render import render_state
+from loro_agent.agraph.execute import GraphExecutor
+from loro_agent.cli import app
+from loro_agent.config import AgentProfilesConfig, LoroConfig, MCPServerConfig, ModelTierConfig
+from loro_agent.data_protection import DataProtectionEngine
+from loro_agent.runtime import AgentRuntime
+from loro_agent.sessions import SessionStore
+from loro_agent.tool_runtime import ToolCall, ToolRegistry
 
 
 def _profile(name: str = "reviewer", **spec: object) -> dict[str, object]:
@@ -204,7 +204,7 @@ def test_empty_workspace_ceiling_loads_no_context_files(tmp_path: Path) -> None:
         AgentProfilesConfig(managed_paths=[str(tmp_path)], user_paths=[], project_paths=[])
     )
     effective = build_effective_profile(registry.load("reviewer"), config)
-    from loro.agent_profiles.render import context_files
+    from loro_agent.agent_profiles.render import context_files
 
     loaded, on_demand = context_files(effective, 10_000, tmp_path)
     assert loaded == ""
@@ -572,8 +572,8 @@ def test_agents_cli_create_list_explain_run_and_review(tmp_path: Path, monkeypat
     config.sessions.path = str(tmp_path / "sessions")
     config.sessions.message_path = str(tmp_path / "messages")
     config.approvals.interactive = False
-    monkeypatch.setattr("loro.cli.agents.load_config", lambda: config)
-    monkeypatch.setattr("loro.cli._common.load_config", lambda: config)
+    monkeypatch.setattr("loro_agent.cli.agents.load_config", lambda: config)
+    monkeypatch.setattr("loro_agent.cli._common.load_config", lambda: config)
     runner = CliRunner()
 
     created = runner.invoke(

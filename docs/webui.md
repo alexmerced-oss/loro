@@ -530,25 +530,25 @@ browser surface.
 ## Development And Verification
 
 The React/TypeScript source lives in `webui/`. The compiled assets are packaged under
-`src/loro/webui/static` so installed users do not need Node.js.
+`src/loro_agent/webui/static` so installed users do not need Node.js.
 
 ```bash
 cd webui
 npm ci            # exact, lockfile-pinned; `npm install` may drift the pins
 npx vitest run
-npm run build     # writes ../src/loro/webui/static
+npm run build     # writes ../src/loro_agent/webui/static
 
 cd ..
 python -m pip install -e ".[dev,webui]"
 pytest -q tests/test_webui.py
-ruff check src/loro/webui tests/test_webui.py
+ruff check src/loro_agent/webui tests/test_webui.py
 loro web doctor
 ```
 
 The compiled bundle is committed. **Any change under `webui/src` must be rebuilt and the result
 committed in the same change**, or the shipped UI silently predates its own source. The `Web UI`
 workflow enforces this: it reinstalls from the lockfile, runs the unit tests, rebuilds, and fails
-when `src/loro/webui/static` differs from what the current source produces. A second job starts
+when `src/loro_agent/webui/static` differs from what the current source produces. A second job starts
 `loro web` against a temporary workspace and asserts that the page is served and that the API is
 token-gated.
 

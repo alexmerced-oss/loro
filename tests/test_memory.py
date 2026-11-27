@@ -6,25 +6,25 @@ from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
-from loro.config import IdentityConfig, LoroConfig, MemoryConfig, SharedMemoryConfig
-from loro.memory.base import SharedMemoryDraft, SharedMemoryLifecycleRequest
-from loro.memory.drafts import SharedMemoryDraftStore
-from loro.memory.iceberg import IcebergSharedMemoryStore, _snapshot_status
-from loro.memory.local import LocalMemoryStore
-from loro.memory.migrations import (
+from loro_agent.config import IdentityConfig, LoroConfig, MemoryConfig, SharedMemoryConfig
+from loro_agent.memory.base import SharedMemoryDraft, SharedMemoryLifecycleRequest
+from loro_agent.memory.drafts import SharedMemoryDraftStore
+from loro_agent.memory.iceberg import IcebergSharedMemoryStore, _snapshot_status
+from loro_agent.memory.local import LocalMemoryStore
+from loro_agent.memory.migrations import (
     LATEST_POSTGRES_MEMORY_SCHEMA_VERSION,
     postgres_memory_migrations,
     record_migration_sql,
 )
-from loro.memory.operations import (
+from loro_agent.memory.operations import (
     apply_shared_memory_lifecycle,
     create_shared_memory_draft,
     search_shared_memories,
 )
-from loro.memory.postgres import PostgresSharedMemoryStore
-from loro.memory.proposals import MemoryProposal, MemoryProposalStore
-from loro.memory.schemas import shared_memory_schema
-from loro.memory.shared import SharedMemoryDraftStore as CompatDraftStore
+from loro_agent.memory.postgres import PostgresSharedMemoryStore
+from loro_agent.memory.proposals import MemoryProposal, MemoryProposalStore
+from loro_agent.memory.schemas import shared_memory_schema
+from loro_agent.memory.shared import SharedMemoryDraftStore as CompatDraftStore
 
 
 def test_local_memory_search(tmp_path) -> None:

@@ -4,10 +4,10 @@ import json
 
 from typer.testing import CliRunner
 
-from loro import __version__
-from loro.cli import app
-from loro.config import LoroConfig
-from loro.release_readiness import assess_release_readiness, load_release_contract
+from loro_agent import __version__
+from loro_agent.cli import app
+from loro_agent.config import LoroConfig
+from loro_agent.release_readiness import assess_release_readiness, load_release_contract
 
 # Follows the package version so a release bump needs no test edits.
 RELEASE_LINE = ".".join(__version__.split(".")[:2])
@@ -55,7 +55,7 @@ def test_release_readiness_fails_missing_required_identity_and_invalid_audit() -
 
 
 def test_release_readiness_cli_supports_warning_gate(monkeypatch, tmp_path) -> None:
-    monkeypatch.setattr("loro.cli.operations.load_config", LoroConfig)
+    monkeypatch.setattr("loro_agent.cli.operations.load_config", LoroConfig)
     runner = CliRunner()
 
     output = tmp_path / "readiness.json"

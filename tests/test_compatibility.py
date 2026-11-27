@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from loro.compatibility import LoroDeprecationWarning, warn_deprecated
+from loro_agent.compatibility import LoroDeprecationWarning, warn_deprecated
 
 
 def test_deprecation_warning_names_replacement_and_removal_version() -> None:

@@ -3,17 +3,17 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-from loro.artifacts.briefs import create_brief_artifact
-from loro.artifacts.common import verify_provenance, write_provenance
-from loro.artifacts.documents import create_document_artifact
-from loro.artifacts.generation import (
+from loro_agent.artifacts.briefs import create_brief_artifact
+from loro_agent.artifacts.common import verify_provenance, write_provenance
+from loro_agent.artifacts.documents import create_document_artifact
+from loro_agent.artifacts.generation import (
     DocumentPayload,
     SpreadsheetPayload,
     document_draft,
     parse_generated_payload,
 )
-from loro.artifacts.presentations import create_presentation_artifact
-from loro.artifacts.spreadsheets import create_spreadsheet_artifact
+from loro_agent.artifacts.presentations import create_presentation_artifact
+from loro_agent.artifacts.spreadsheets import create_spreadsheet_artifact
 
 
 def test_document_artifact(tmp_path: Path) -> None:

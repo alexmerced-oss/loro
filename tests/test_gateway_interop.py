@@ -11,9 +11,9 @@ import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from loro.config import GatewayEndpointConfig, GatewayIdentityConfig, LoroConfig
-from loro.gateway.adapters import GatewayAdapterError, parse_inbound
-from loro.gateway.service import GatewayDispatcher
+from loro_agent.config import GatewayEndpointConfig, GatewayIdentityConfig, LoroConfig
+from loro_agent.gateway.adapters import GatewayAdapterError, parse_inbound
+from loro_agent.gateway.service import GatewayDispatcher
 
 
 def _endpoint(platform: str) -> GatewayEndpointConfig:
@@ -148,7 +148,7 @@ def test_gateway_overload_and_tenant_channel_mismatch_fail_closed(tmp_path: Path
 
 
 def test_unsupported_authenticated_gateway_event_never_becomes_a_task() -> None:
-    from loro.gateway.adapters import GatewayUnsupportedEventError
+    from loro_agent.gateway.adapters import GatewayUnsupportedEventError
 
     with pytest.raises(GatewayUnsupportedEventError, match="unsupported Telegram"):
         parse_inbound(

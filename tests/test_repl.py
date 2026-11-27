@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 from rich.console import Console
 
-from loro.config import LoroConfig
-from loro.repl import _render_header, run_repl
+from loro_agent.config import LoroConfig
+from loro_agent.repl import _render_header, run_repl
 
 
 def _render(config: LoroConfig, *, width: int, session_id: str | None = None) -> str:
@@ -54,7 +54,7 @@ def test_repl_header_renders_dynamic_runtime_markers() -> None:
 
 def test_repl_state_commands_refresh_the_status_panel(monkeypatch) -> None:
     prompts = iter(["/resume session-123", "/agent reviewer", "/new", "/exit"])
-    monkeypatch.setattr("loro.repl.typer.prompt", lambda *args, **kwargs: next(prompts))
+    monkeypatch.setattr("loro_agent.repl.typer.prompt", lambda *args, **kwargs: next(prompts))
     stream = StringIO()
     console = Console(file=stream, width=80, color_system=None)
 
@@ -73,7 +73,7 @@ def test_repl_state_commands_refresh_the_status_panel(monkeypatch) -> None:
 
 def test_repl_streams_chat_and_tool_activity_without_batch_report(monkeypatch) -> None:
     prompts = iter(["inspect the readme", "/exit"])
-    monkeypatch.setattr("loro.repl.typer.prompt", lambda *args, **kwargs: next(prompts))
+    monkeypatch.setattr("loro_agent.repl.typer.prompt", lambda *args, **kwargs: next(prompts))
     stream = StringIO()
     console = Console(file=stream, width=90, color_system=None, force_terminal=False)
 

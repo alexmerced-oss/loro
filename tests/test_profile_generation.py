@@ -3,12 +3,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from loro.agent_profiles.generation import (
+from loro_agent.agent_profiles.generation import (
     generate_profile_proposal,
     save_generated_profile,
 )
-from loro.config import AgentProfilesConfig, LoroConfig, ModelConfig
-from loro.tool_runtime import ToolCall, ToolRegistry
+from loro_agent.config import AgentProfilesConfig, LoroConfig, ModelConfig
+from loro_agent.tool_runtime import ToolCall, ToolRegistry
 
 
 def _draft(**updates: object) -> str:

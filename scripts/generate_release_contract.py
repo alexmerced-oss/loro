@@ -12,15 +12,15 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from typer.main import get_command
 
-from loro import __version__
-from loro.approvals import JsonApprovalStore
-from loro.audit.metrics import METRICS_SCHEMA_VERSION
-from loro.audit.schema import AUDIT_SCHEMA_VERSION
-from loro.benchmarks import BENCHMARK_SCHEMA_VERSION
-from loro.cli import app
-from loro.config import CONFIG_SCHEMA_VERSION, MCPServerConfig
-from loro.memory.migrations import LATEST_POSTGRES_MEMORY_SCHEMA_VERSION
-from loro.recovery import RECOVERY_SCHEMA_VERSION
+from loro_agent import __version__
+from loro_agent.approvals import JsonApprovalStore
+from loro_agent.audit.metrics import METRICS_SCHEMA_VERSION
+from loro_agent.audit.schema import AUDIT_SCHEMA_VERSION
+from loro_agent.benchmarks import BENCHMARK_SCHEMA_VERSION
+from loro_agent.cli import app
+from loro_agent.config import CONFIG_SCHEMA_VERSION, MCPServerConfig
+from loro_agent.memory.migrations import LATEST_POSTGRES_MEMORY_SCHEMA_VERSION
+from loro_agent.recovery import RECOVERY_SCHEMA_VERSION
 
 OUTPUT = ROOT / "docs" / "release-contract.json"
 

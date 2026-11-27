@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from loro.benchmarks import run_reference_benchmarks, write_benchmark_report
-from loro.cli import app
+from loro_agent.benchmarks import run_reference_benchmarks, write_benchmark_report
+from loro_agent.cli import app
 
 
 def test_reference_benchmarks_are_content_free_and_serializable(tmp_path: Path) -> None:
@@ -54,7 +54,7 @@ def test_operations_benchmark_cli_writes_evidence(
     def pinned(**kwargs):
         return dataclasses.replace(real(**kwargs), passed=passed)
 
-    monkeypatch.setattr("loro.cli.operations.run_reference_benchmarks", pinned)
+    monkeypatch.setattr("loro_agent.cli.operations.run_reference_benchmarks", pinned)
     output = tmp_path / "benchmark.json"
 
     result = CliRunner().invoke(

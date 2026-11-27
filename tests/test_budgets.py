@@ -1,8 +1,8 @@
 import pytest
 
-from loro.budgets import BudgetExceeded, UsageBudget
-from loro.config import ModelConfig, RuntimeConfig
-from loro.models import ModelMessage, ModelResponse
+from loro_agent.budgets import BudgetExceeded, UsageBudget
+from loro_agent.config import ModelConfig, RuntimeConfig
+from loro_agent.models import ModelMessage, ModelResponse
 
 
 def test_usage_budget_tracks_reported_tokens_cost_and_tools() -> None:

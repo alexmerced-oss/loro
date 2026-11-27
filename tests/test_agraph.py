@@ -12,19 +12,19 @@ import pytest
 import yaml
 from typer.testing import CliRunner
 
-from loro.agraph.criteria import CriteriaEvaluator
-from loro.agraph.document import GraphDocumentError, canonical_json, graph_digest, load_graph
-from loro.agraph.execute import GraphExecutionError, GraphExecutor
-from loro.agraph.expressions import ExpressionError, evaluate
-from loro.agraph.generate import generate_graph, write_ai_generated_graph
-from loro.agraph.plan import build_plan
-from loro.agraph.policy import evaluate_policy
-from loro.agraph.record import validate_run_record
-from loro.agraph.routing import RoutingError, route_model
-from loro.agraph.validate import validate_graph
-from loro.audit import verify_jsonl_audit
-from loro.cli import app
-from loro.config import LoroConfig, ModelConfig, ModelTierConfig
+from loro_agent.agraph.criteria import CriteriaEvaluator
+from loro_agent.agraph.document import GraphDocumentError, canonical_json, graph_digest, load_graph
+from loro_agent.agraph.execute import GraphExecutionError, GraphExecutor
+from loro_agent.agraph.expressions import ExpressionError, evaluate
+from loro_agent.agraph.generate import generate_graph, write_ai_generated_graph
+from loro_agent.agraph.plan import build_plan
+from loro_agent.agraph.policy import evaluate_policy
+from loro_agent.agraph.record import validate_run_record
+from loro_agent.agraph.routing import RoutingError, route_model
+from loro_agent.agraph.validate import validate_graph
+from loro_agent.audit import verify_jsonl_audit
+from loro_agent.cli import app
+from loro_agent.config import LoroConfig, ModelConfig, ModelTierConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures" / "agraph"
@@ -262,7 +262,7 @@ def test_graph_generate_uses_model_authored_graph_by_default(tmp_path: Path, mon
         def run(self, _prompt, **_kwargs):
             return SimpleNamespace(response=json.dumps(authored))
 
-    monkeypatch.setattr("loro.cli.graph.AgentRuntime", FakeRuntime)
+    monkeypatch.setattr("loro_agent.cli.graph.AgentRuntime", FakeRuntime)
     monkeypatch.setenv(
         "LORO_CONFIG_CONTENT",
         '[model]\nprovider = "openai"\nmodel = "test-model"\nsmall_model = "test-model"\n'
@@ -643,8 +643,8 @@ def test_fallback_and_global_budget_failure(tmp_path: Path) -> None:
 
 
 def test_recovery_refuses_uncertain_node_without_explicit_review(tmp_path):
-    from loro.agraph.execute import GraphExecutionError
-    from loro.agraph.recovery import recovery_summary
+    from loro_agent.agraph.execute import GraphExecutionError
+    from loro_agent.agraph.recovery import recovery_summary
 
     record = {
         "run_id": "run-recovery",

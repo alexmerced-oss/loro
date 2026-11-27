@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from loro.config import PermissionRuleConfig, PermissionsConfig
-from loro.permissions import PermissionEngine, PermissionRequest
-from loro.resources import (
+from loro_agent.config import PermissionRuleConfig, PermissionsConfig
+from loro_agent.permissions import PermissionEngine, PermissionRequest
+from loro_agent.resources import (
     ResourceNormalizationError,
     filesystem_resource,
     git_resource,

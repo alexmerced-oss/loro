@@ -16,8 +16,8 @@ SOURCE = textwrap.dedent(
     import json
     from pathlib import Path
 
-    from loro.aais_stdio import create_stdio_provider
-    from loro.approvals import ApprovalRequest
+    from loro_agent.aais_stdio import create_stdio_provider
+    from loro_agent.approvals import ApprovalRequest
 
     provider = create_stdio_provider(Path.cwd())
     request = ApprovalRequest(

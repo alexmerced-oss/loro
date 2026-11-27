@@ -8,8 +8,8 @@ import os
 import sys
 from typing import Any
 
-from loro.config import MCPConfig, MCPServerConfig
-from loro.mcp.client import MCPService
+from loro_agent.config import MCPConfig, MCPServerConfig
+from loro_agent.mcp.client import MCPService
 
 
 def example_value(schema: dict[str, Any]) -> Any:

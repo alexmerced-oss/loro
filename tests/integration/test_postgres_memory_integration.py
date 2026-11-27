@@ -6,9 +6,9 @@ from uuid import uuid4
 
 import pytest
 
-from loro.config import SharedMemoryConfig
-from loro.memory.base import SharedMemoryDraft, SharedMemoryLifecycleRequest
-from loro.memory.postgres import PostgresSharedMemoryStore
+from loro_agent.config import SharedMemoryConfig
+from loro_agent.memory.base import SharedMemoryDraft, SharedMemoryLifecycleRequest
+from loro_agent.memory.postgres import PostgresSharedMemoryStore
 
 pytestmark = pytest.mark.integration
 

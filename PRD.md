@@ -607,27 +607,27 @@ Audit events:
 
 ### 10.1 Components
 
-- `loro.cli`: Typer-based CLI.
+- `loro_agent.cli`: Typer-based CLI.
 - `loro.tui`: Textual/Rich terminal UI.
-- `loro.runtime`: agent loop, session state, compaction.
-- `loro.models`: provider adapters and streaming.
-- `loro.tools`: typed tool registry.
-- `loro.permissions`: policy engine and approval prompts.
-- `loro.memory.local`: SQLite/Markdown local memory.
-- `loro.memory.shared`: shared memory interface.
-- `loro.memory.iceberg`: Iceberg-backed shared memory implementation.
-- `loro.memory.postgres`: Postgres-backed shared memory implementation.
-- `loro.polaris`: Polaris REST/CLI integration.
+- `loro_agent.runtime`: agent loop, session state, compaction.
+- `loro_agent.models`: provider adapters and streaming.
+- `loro_agent.tools`: typed tool registry.
+- `loro_agent.permissions`: policy engine and approval prompts.
+- `loro_agent.memory.local`: SQLite/Markdown local memory.
+- `loro_agent.memory.shared`: shared memory interface.
+- `loro_agent.memory.iceberg`: Iceberg-backed shared memory implementation.
+- `loro_agent.memory.postgres`: Postgres-backed shared memory implementation.
+- `loro_agent.polaris`: Polaris REST/CLI integration.
 - `loro.iceberg`: Iceberg REST/PyIceberg integration.
-- `loro.artifacts.documents`: document parsing, generation, rendering, and export.
-- `loro.artifacts.presentations`: slide deck planning, generation, validation, and export.
-- `loro.artifacts.spreadsheets`: workbook generation, formula handling, charting, and validation.
-- `loro.artifacts.briefs`: structured briefs, summaries, and report templates.
-- `loro.audit`: structured logs and audit sinks.
-- `loro.sandbox`: local, Docker, SSH, or enterprise sandbox backends.
+- `loro_agent.artifacts.documents`: document parsing, generation, rendering, and export.
+- `loro_agent.artifacts.presentations`: slide deck planning, generation, validation, and export.
+- `loro_agent.artifacts.spreadsheets`: workbook generation, formula handling, charting, and validation.
+- `loro_agent.artifacts.briefs`: structured briefs, summaries, and report templates.
+- `loro_agent.audit`: structured logs and audit sinks.
+- `loro_agent.sandbox`: local, Docker, SSH, or enterprise sandbox backends.
 - `loro.hooks`: lifecycle hooks.
-- `loro.mcp`: MCP client/server bridge.
-- `loro.skills`: Agent Skills discovery, validation, provenance, and activation.
+- `loro_agent.mcp`: MCP client/server bridge.
+- `loro_agent.skills`: Agent Skills discovery, validation, provenance, and activation.
 
 ### 10.2 Suggested Python Stack
 

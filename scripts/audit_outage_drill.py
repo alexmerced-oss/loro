@@ -7,10 +7,10 @@ import warnings
 from pathlib import Path
 from typing import Any
 
-from loro.audit import AuditLogger
-from loro.audit.collector import AuditCollector
-from loro.audit.sinks import AuditSinkError
-from loro.config import AuditConfig
+from loro_agent.audit import AuditLogger
+from loro_agent.audit.collector import AuditCollector
+from loro_agent.audit.sinks import AuditSinkError
+from loro_agent.config import AuditConfig
 
 
 class DrillSink:

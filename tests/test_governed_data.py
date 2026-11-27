@@ -1,15 +1,15 @@
 from subprocess import CompletedProcess
 
-from loro.config import PolarisConfig
-from loro.governed_data import explain_access, inspect_table_schema
-from loro.polaris import PolarisClient
+from loro_agent.config import PolarisConfig
+from loro_agent.governed_data import explain_access, inspect_table_schema
+from loro_agent.polaris import PolarisClient
 
 
 def test_inspect_table_schema_payload(monkeypatch) -> None:
     def fake_run(command, capture_output, text, check):
         return CompletedProcess(command, 0, stdout='{"schema": "ok"}\n', stderr="")
 
-    monkeypatch.setattr("loro.polaris.run", fake_run)
+    monkeypatch.setattr("loro_agent.polaris.run", fake_run)
     result = inspect_table_schema(
         PolarisClient(PolarisConfig(cli_path="polaris")),
         table="events",
@@ -39,7 +39,7 @@ def test_explain_access_uses_readonly_checks(monkeypatch) -> None:
         commands.append(command)
         return CompletedProcess(command, 0, stdout="ok\n", stderr="")
 
-    monkeypatch.setattr("loro.polaris.run", fake_run)
+    monkeypatch.setattr("loro_agent.polaris.run", fake_run)
     result = explain_access(
         PolarisClient(PolarisConfig(cli_path="polaris")),
         resource="events",

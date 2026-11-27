@@ -9,9 +9,9 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from loro.agraph.execute import GraphExecutionError, GraphExecutor
-from loro.cli import app
-from loro.config import LoroConfig
+from loro_agent.agraph.execute import GraphExecutionError, GraphExecutor
+from loro_agent.cli import app
+from loro_agent.config import LoroConfig
 
 SECRET_URL = "https://api.example.test/v1?token=abcdefgh12345678"
 
@@ -70,7 +70,7 @@ def _paused_run(tmp_path: Path) -> tuple[LoroConfig, Path, str]:
 
 
 def test_marker_detection_is_containment_in_any_value() -> None:
-    from loro.agraph.execute import redacted_param_names
+    from loro_agent.agraph.execute import redacted_param_names
 
     params = {
         "whole": "[redacted]",
@@ -156,14 +156,14 @@ def test_cli_resume_accepts_values_supplied_again(tmp_path, monkeypatch, style) 
 def test_cli_resume_prompts_with_hidden_input_in_a_terminal(tmp_path, monkeypatch) -> None:
     _config_obj, _graph, run_id = _paused_run(tmp_path)
     _cli_env(tmp_path, monkeypatch)
-    monkeypatch.setattr("loro.cli.graph._interactive", lambda: True)
+    monkeypatch.setattr("loro_agent.cli.graph._interactive", lambda: True)
     prompts: list[tuple[str, bool]] = []
 
     def fake_prompt(text: str, hide_input: bool = False, **_kwargs) -> str:
         prompts.append((text, hide_input))
         return SECRET_URL
 
-    monkeypatch.setattr("loro.cli.graph.typer.prompt", fake_prompt)
+    monkeypatch.setattr("loro_agent.cli.graph.typer.prompt", fake_prompt)
     result = CliRunner().invoke(app, ["graph", "resume", run_id])
     assert result.exit_code == 0, result.output
     assert prompts == [("endpoint", True)]

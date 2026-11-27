@@ -5,7 +5,7 @@ import sys
 import tomllib
 from pathlib import Path
 
-from loro.config import LoroConfig
+from loro_agent.config import LoroConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 DEPLOYMENT = ROOT / "deploy" / "reference"

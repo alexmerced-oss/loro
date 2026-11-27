@@ -2,7 +2,7 @@
 
 The check reads the version from ``pyproject.toml`` and compares it with:
 
-- ``src/loro/__init__.py`` ``__version__``;
+- ``src/loro_agent/_version.py`` ``__version__``;
 - ``webui/package.json`` and ``webui/package-lock.json``;
 - ``docs/release-contract.json`` ``package_version``;
 - the ``implementation_version`` of ``docs/*-conformance.json``;
@@ -58,9 +58,11 @@ def check(root: Path = ROOT, *, tag: str | None = None) -> Report:
     version = str(project["project"]["version"])
     report.version = version
 
-    init = (root / "src" / "loro" / "__init__.py").read_text(encoding="utf-8")
+    init = (root / "src" / "loro_agent" / "_version.py").read_text(encoding="utf-8")
     match = re.search(r'^__version__ = "([^"]+)"', init, re.MULTILINE)
-    report.expect("src/loro/__init__.py __version__", match.group(1) if match else None, version)
+    report.expect(
+        "src/loro_agent/_version.py __version__", match.group(1) if match else None, version
+    )
 
     package = json.loads((root / "webui" / "package.json").read_text(encoding="utf-8"))
     report.expect("webui/package.json version", package.get("version"), version)

@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from loro.cli import app
+from loro_agent.cli import app
 
 
 def _project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, model: str) -> Path:
@@ -135,6 +135,6 @@ def test_failed_provider_summary_does_not_claim_completion(
     ],
 )
 def test_summary_heading_matches_stop_reason(stop_reason: str, expected: str) -> None:
-    from loro.runtime import _summary_heading
+    from loro_agent.runtime import _summary_heading
 
     assert _summary_heading("run", stop_reason) == expected

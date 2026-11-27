@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 from threading import Event
 
-from loro.config import GatewayEndpointConfig, GatewayIdentityConfig, LoroConfig
-from loro.gateway.service import GatewayDispatcher
+from loro_agent.config import GatewayEndpointConfig, GatewayIdentityConfig, LoroConfig
+from loro_agent.gateway.service import GatewayDispatcher
 
 BODY = json.dumps(
     {

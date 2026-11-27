@@ -11,9 +11,9 @@ import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-from loro.config import GatewayEndpointConfig, GatewayIdentityConfig, LoroConfig
-from loro.gateway.adapters import parse_inbound
-from loro.gateway.service import GatewayDispatcher
+from loro_agent.config import GatewayEndpointConfig, GatewayIdentityConfig, LoroConfig
+from loro_agent.gateway.adapters import parse_inbound
+from loro_agent.gateway.service import GatewayDispatcher
 
 
 def _endpoint(platform: str) -> GatewayEndpointConfig:

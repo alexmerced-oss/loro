@@ -1,8 +1,8 @@
 import httpx
 import pytest
 
-from loro.config import LoroConfig
-from loro.providers import (
+from loro_agent.config import LoroConfig
+from loro_agent.providers import (
     ModelDiscoveryError,
     check_provider_config,
     discover_provider_models,
@@ -122,7 +122,7 @@ def test_check_provider_config_uses_named_vault_fallback(monkeypatch) -> None:
             return "vault-value"
 
     monkeypatch.delenv("NOUS_API_KEY", raising=False)
-    monkeypatch.setattr("loro.providers.CredentialVault", Vault)
+    monkeypatch.setattr("loro_agent.providers.CredentialVault", Vault)
     config = model_config_from_profile("nous", credential_ref="vault://provider/nous/work")
 
     check = check_provider_config(config)

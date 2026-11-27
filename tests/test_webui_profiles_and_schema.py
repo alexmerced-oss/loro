@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from loro.webui.conversations import SCHEMA_VERSION, ConversationStore
-from loro.webui.services import ProfileService
+from loro_agent.webui.conversations import SCHEMA_VERSION, ConversationStore
+from loro_agent.webui.services import ProfileService
 
 V1_SCHEMA = """
 CREATE TABLE webui_schema (version INTEGER NOT NULL);
@@ -310,8 +310,8 @@ def _run_group(
     coordinator_profile: str | None = None,
 ) -> tuple:
     """Drive RunManager against a stubbed runtime, so no model is called."""
-    from loro.webui import services
-    from loro.webui.conversations import ConversationStore
+    from loro_agent.webui import services
+    from loro_agent.webui.conversations import ConversationStore
 
     seen: list[str] = []
 
@@ -455,8 +455,8 @@ def test_coordinator_speaks_last_and_receives_worker_findings(monkeypatch, tmp_p
 
 def test_a_solo_conversation_is_unchanged(monkeypatch, tmp_path: Path) -> None:
     """The single-profile path must not gain group behaviour."""
-    from loro.webui import services
-    from loro.webui.conversations import ConversationStore
+    from loro_agent.webui import services
+    from loro_agent.webui.conversations import ConversationStore
 
     store, conversation, handle, prompts = _run_group(monkeypatch, tmp_path, [])
     assert isinstance(store, ConversationStore)
