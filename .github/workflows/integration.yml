@@ -1,8 +1,10 @@
 name: Integration
 
 on:
-  schedule:
-    - cron: "23 6 * * 1"
+  # Run service integration tests on version tags or when explicitly requested.
+  # The ordinary CI workflow still runs for pull requests and main pushes.
+  push:
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       postgres:
@@ -26,7 +28,7 @@ on:
 
 jobs:
   postgres:
-    if: ${{ github.event_name == 'schedule' || inputs.postgres == 'true' }}
+    if: ${{ github.event_name == 'push' || inputs.postgres == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -41,8 +43,6 @@ jobs:
 
       - name: Install integration dependencies
         run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client
           python -m pip install -e ".[dev,integration]"
 
       - name: Run container sandbox integration tests
@@ -104,7 +104,7 @@ jobs:
           retention-days: 90
 
   polaris-quickstart:
-    if: ${{ github.event_name == 'schedule' || inputs.polaris_quickstart == 'true' }}
+    if: ${{ github.event_name == 'push' || inputs.polaris_quickstart == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

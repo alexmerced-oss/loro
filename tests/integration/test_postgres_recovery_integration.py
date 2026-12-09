@@ -85,17 +85,17 @@ def _client_major(tool: str) -> int | None:
 
 
 def _client_tools(tmp_path: Path) -> tuple[str, str]:
-    """Host pg_dump/pg_restore when new enough, else the same tools from the server image.
+    """Use host tools only when both match the server major, otherwise use its image.
 
-    pg_dump refuses to dump a newer server, so a host with an older client (common on LTS
-    distributions) would fail the drill for reasons unrelated to Loro.
+    Older pg_dump versions cannot dump a newer server, and newer pg_restore
+    versions can emit settings the server does not recognize.
     """
 
     majors = [_client_major(tool) for tool in ("pg_dump", "pg_restore")]
-    if all(major is not None and major >= SERVER_MAJOR for major in majors):
+    if all(major == SERVER_MAJOR for major in majors):
         return "pg_dump", "pg_restore"
     if shutil.which("docker") is None:
-        pytest.skip("Need PostgreSQL 16+ client tools or docker for the recovery drill.")
+        pytest.skip(f"Need PostgreSQL {SERVER_MAJOR} client tools or Docker for the recovery drill.")
     tools = tmp_path / "pg-client"
     tools.mkdir()
     names = []
